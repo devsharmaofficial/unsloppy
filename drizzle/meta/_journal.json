@@ -15,6 +15,13 @@
       "when": 1795974127270,
       "tag": "0001_unique-member-email",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795984127270,
+      "tag": "0002_add_google_id",
+      "breakpoints": true
     }
   ]
 }
