@@ -1,0 +1,14 @@
+body:has(.cinema-home) .buddy-launch {
+  background: #e8bd6b33;
+  border-color: #fff8;
+  box-shadow: 0 5px 0 #513c2555, 0 12px 30px #07150d55;
+  backdrop-filter: blur(3px);
+}
+html:has(body .cinema-home),
+body:has(.cinema-home) {
+  overscroll-behavior-y: none;
+}
+body:has(.cinema-home) .cinema-scroll {
+  margin-top: 0;
+  border-top: 0;
+}

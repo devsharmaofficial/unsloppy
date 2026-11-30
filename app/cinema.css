@@ -1,0 +1,56 @@
+@font-face{font-family:'Fraunces';src:url('/fonts/fraunces-variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('/fonts/fraunces-italic-variable.ttf') format('truetype');font-style:italic;font-weight:100 900;font-display:swap}
+.cinema-scroll{height:100svh;min-height:650px;position:relative;background:#333628}
+.cinema-stage{height:100%;overflow:hidden;isolation:isolate;position:relative}
+.cinema-frame{height:100%;width:100%;position:relative;background:#333628;overflow:hidden}
+.cinema-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.cinema-film{filter:saturate(1.08) contrast(1.08) brightness(.94);transform:scale(1.012);transition:transform 900ms cubic-bezier(.2,.7,.2,1),filter 900ms ease;will-change:transform}
+.cinema-shade{position:absolute;inset:0;background:linear-gradient(90deg,#101c19b8 0%,#12251b70 48%,#11241c10 100%),linear-gradient(0deg,#10171390,transparent 35%);pointer-events:none;z-index:1}
+.cinema-shade{background:linear-gradient(90deg,#0b211dcc 0%,#10251b8c 43%,#14291f10 85%),linear-gradient(0deg,#08140e99,transparent 32%),radial-gradient(ellipse at 82% 27%,#f6ce7030,transparent 38%);pointer-events:none}
+.cinema-shade:before,.cinema-shade:after{content:'';position:absolute;inset:0;pointer-events:none;transition:opacity 280ms ease}
+.cinema-shade:before{background-image:radial-gradient(circle,#f8e8b79c .7px,transparent 1.2px);background-size:5px 5px;opacity:.32;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 94%);mask-image:linear-gradient(90deg,transparent 30%,#000 94%)}
+.cinema-shade:after{opacity:.38;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:overlay}
+.cinema-copy{position:absolute;left:max(6vw,24px);top:50%;transform:translateY(-52%);color:#fffdf3;max-width:920px;z-index:5;pointer-events:auto}
+.cinema-eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.2em;font-weight:500;margin-bottom:30px}
+.cinema-eyebrow>span{width:7px;height:7px;background:#e8e8a6;border-radius:50%;box-shadow:0 0 0 5px #ffffef15}
+.cinema-copy h1{font-size:clamp(78px,8.7vw,150px);line-height:.94;letter-spacing:-.045em;font-weight:500}
+.cinema-copy h1 em{color:#f3e2b7;letter-spacing:-.06em}
+.cinema-copy h1{max-width:1020px;font-size:clamp(76px,8.4vw,142px);font-weight:600;letter-spacing:-.075em;text-wrap:balance;text-shadow:0 4px 28px #10231a26}
+.cinema-copy h1 em{color:#f5d8a2;font-style:italic;font-weight:400;letter-spacing:-.07em}
+.cinema-copy>p{margin-top:32px;font-size:16px;line-height:1.65;color:#fffdf3d9}
+.cinema-copy>p{max-width:490px;font-size:18px;line-height:1.55;color:#fffdf3f0;text-wrap:pretty;text-shadow:0 2px 10px #14211966}
+.cinema-actions{display:flex;align-items:center;gap:30px;margin-top:30px}
+.cinema-actions .button{border-radius:100px;background:#f4ecd7;box-shadow:none;color:#273528;gap:20px;padding:19px 25px}
+.cinema-secondary{min-height:48px;display:flex;align-items:center;gap:13px;font-size:13px;border-bottom:1px solid #fff5}
+.cinema-bottom{position:absolute;bottom:34px;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:center;color:#fff9e8;gap:18px;z-index:5;pointer-events:auto}
+.cinema-scroll-link{display:flex;align-items:center;gap:15px;min-height:44px;font-size:9px;letter-spacing:.15em}
+.cinema-film-label{font-size:9px;letter-spacing:.18em;margin-left:auto;margin-right:25px}
+.cinema-pause{width:44px;height:44px;border:1px solid #fff6;border-radius:50%;display:grid;place-items:center;color:inherit;background:#ffffff10;backdrop-filter:blur(8px)}
+.cinema-underlay{position:absolute;inset:0;background:#333628}
+.cinema-home .task-section{position:relative;background:#faf8f2;scroll-margin-top:0}
+.cinema-home .task-section .section-heading h2{font-size:clamp(42px,5vw,70px)}
+body:has(.cinema-home) .site-header{position:absolute;top:0;left:0;right:0;background:transparent;border-color:#ffffff20;color:#fff9e8;backdrop-filter:none}
+body:has(.cinema-home) .site-header .wordmark>svg{color:#f0dfb0}body:has(.cinema-home) .header-cta{background:#fff9e812;border:1px solid #fff6;box-shadow:none}
+body:has(.cinema-home) .mobile-nav{background:#27382c;color:#fff9e8}
+@media(hover:hover) and (pointer:fine){.cinema-actions .button:hover{background:#fff9e8;transform:translateY(-2px)}.cinema-pause:hover{background:#ffffff30}.cinema-frame:hover .cinema-film{transform:scale(1.042);filter:saturate(1.18) contrast(1.12) brightness(.99)}.cinema-frame:hover .cinema-eyebrow>span{box-shadow:0 0 0 8px #ffffef22}.cinema-frame:hover .cinema-shade:before{opacity:.47}.cinema-frame:hover .cinema-shade:after{opacity:.48}}
+@media(max-width:767px){.cinema-scroll{min-height:700px}.cinema-copy{left:24px;right:24px;top:46%;transform:translateY(-45%)}.cinema-copy h1{font-size:clamp(67px,14vw,105px)}.cinema-eyebrow{font-size:8px;letter-spacing:.12em;margin-bottom:25px;gap:10px}.cinema-copy>p{font-size:14px;max-width:330px;margin-top:26px}.cinema-copy>p br{display:none}.cinema-actions{align-items:flex-start;flex-direction:column;gap:13px;margin-top:26px}.cinema-actions .button{min-height:53px;font-size:13px;padding:16px 21px}.cinema-secondary{font-size:12px;min-height:40px}.cinema-bottom{left:24px;right:24px;bottom:25px}.cinema-scroll-link{font-size:8px;letter-spacing:.08em;gap:10px}.cinema-film-label{display:none}.cinema-shade{background:linear-gradient(90deg,#11271dbb,#11271d55),linear-gradient(0deg,#11271d70,transparent 50%)}}
+@media(prefers-reduced-motion:reduce){.cinema-pause{display:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.cinema-film{transition:none;will-change:auto}.cinema-frame:hover .cinema-film{transform:scale(1.012);filter:saturate(1.08) contrast(1.08) brightness(.94)}}
+
+/* Fraunces by Undercase Type, SIL OFL. Locally served; DM Sans handles UI copy. */
+.cinema-copy{max-width:1000px;color:#fff8e9}
+.cinema-copy h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(80px,9vw,144px);font-weight:450;font-optical-sizing:auto;font-variation-settings:'SOFT' 35,'WONK' 1;letter-spacing:-.045em;line-height:1.02;text-wrap:initial;text-shadow:0 3px 30px #0b241c40}
+.cinema-copy h1 em{font-family:inherit;font-weight:450;font-variation-settings:'SOFT' 35,'WONK' 1;letter-spacing:-.045em;color:#f6cf86}
+.cinema-eyebrow{font-size:11px;letter-spacing:.16em;font-weight:500;color:#f6e8c9;margin-bottom:24px}
+.cinema-copy>p{font-size:18px;letter-spacing:-.015em;line-height:1.65;max-width:455px;margin-top:27px;color:#fff7e8}
+.cinema-actions{margin-top:28px}
+.cinema-actions .button{background:#f7dfae;font-size:15px;letter-spacing:-.02em;font-weight:600;padding:18px 25px;box-shadow:0 4px 20px #09221922}
+.cinema-secondary{font-size:14px;color:#fff4dd}
+.cinema-home .section-heading h2,.cinema-home .process-grid h2,.cinema-home .manifesto-section h2{font-family:'Fraunces',Georgia,serif;font-weight:450;letter-spacing:-.055em;font-variation-settings:'SOFT' 35,'WONK' 1;line-height:1.06}
+.cinema-home .section-heading h2{color:#263c30}
+.cinema-home .section-heading .eyebrow{color:#756449;letter-spacing:.14em}
+.cinema-copy>.cinema-eyebrow,.cinema-copy>h1,.cinema-copy>p,.cinema-copy>.cinema-actions{animation:hero-type-enter 650ms var(--ease-out) both}
+.cinema-copy>h1{animation-delay:60ms}.cinema-copy>p{animation-delay:120ms}.cinema-copy>.cinema-actions{animation-delay:180ms}
+@keyframes hero-type-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:767px){.cinema-copy h1{font-size:clamp(46px,13.1vw,95px);line-height:1.08;letter-spacing:-.045em}.cinema-eyebrow{font-size:9px;letter-spacing:.1em;max-width:310px;line-height:1.6;margin-bottom:24px}.cinema-copy>p{font-size:16px;line-height:1.6;max-width:330px;margin-top:25px}.cinema-actions .button{font-size:14px}.cinema-secondary{font-size:13px}.cinema-copy{top:48%;transform:translateY(-48%)}.cinema-home .section-heading h2{font-size:43px}}
+@media(prefers-reduced-motion:reduce){.cinema-copy>.cinema-eyebrow,.cinema-copy>h1,.cinema-copy>p,.cinema-copy>.cinema-actions{animation:none}}

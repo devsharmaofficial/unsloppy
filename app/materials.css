@@ -1,0 +1,40 @@
+/* Warm parchment, sage light, and apricot: shared grounds for the product. */
+:root {
+  --paper: #f7f3e8;
+  --white: #fffdf6;
+  --ink: #28362c;
+  --muted: #65695c;
+  --line: #dcdcc9;
+  --material-border: #dedbc8;
+  --lift-shadow: 0 1px 0 #fff inset, 0 3px 5px #34452b05, 0 16px 40px #34452b0b;
+  --page-ground: radial-gradient(ellipse 75% 650px at 100% 0%, #dce9d7 0%, transparent 75%), radial-gradient(ellipse 65% 600px at 0% 18%, #f4dfb7 0%, transparent 78%), #f7f3e8;
+}
+body { background: var(--page-ground); }
+.site-header { background: #f8f5eaed; border-color: #d6dac780; }
+.explore-page, .join-page, .brief-page { background: var(--page-ground); }
+.help-page .page-intro { background: transparent; }
+.cinema-home .task-section { background: radial-gradient(ellipse at 95% 20%, #dce9d9, transparent 65%), linear-gradient(135deg, #f9eacc, #f7f3e8 65%); }
+.people-section { background: radial-gradient(ellipse at 12% 70%, #f2dac8, transparent 65%), #f8f3e8; }
+.process-section { background: radial-gradient(ellipse at 80% 20%, #ecf0d9, transparent 65%), #dfe8d7; border-color: #ccd9c2; }
+.manifesto-section { background: radial-gradient(ellipse at 15% 0%, #d3a96b35, transparent 65%), linear-gradient(135deg, #3c5744, #233f32); }
+.site-footer { background: #eeeede; border-color: #d6dbc9; }
+.creator-card, .content-panel, .creator-form, .project-row, .faq-list, .creator-draft-card {
+  background: linear-gradient(150deg, #fffef9, #faf7ed);
+  border-color: var(--material-border);
+  box-shadow: var(--lift-shadow);
+}
+.builder-main { background: linear-gradient(145deg, #fffef9f5, #faf7edf5); border-color: #fffdf5; box-shadow: 0 2px 0 #dbd9c4, 0 24px 60px #4051350c; }
+.booking-card, .brief-review { background: linear-gradient(150deg, #fffdf5, #f5ebd2); }
+.profile-page .profile-about { background: #fffdf5bd; }
+.discovery-toolbar { background: #fffdf5c9; border-color: #dedcc9; }
+.search-field { background: #fffef8; border-color: #d5d9c5; box-shadow: 0 4px 0 #dfe3ce, 0 12px 28px #344b2810; }
+.empty-state { background: radial-gradient(ellipse at 50% 0%, #f8dfac, transparent 70%), linear-gradient(135deg, #f9f5e9, #eaf0df); border-color: #d7ddc5; }
+.promise-band { background: #e0e9d5; }
+.promise-card, .workspace-tip { background: linear-gradient(145deg, #f9e6b1, #e9d49d); }
+.upload-box, .review-notice { background: linear-gradient(140deg, #f0f4e5, #e1ead6); }
+.workspace-summary>div { background: linear-gradient(140deg, #fff9e8, #eee2bf); }
+.workspace-summary>a:nth-child(2) { background: linear-gradient(140deg, #fff1e7, #ecd4c3); }
+.workspace-summary>a:nth-child(3) { background: linear-gradient(140deg, #f0f5e5, #dce8cc); }
+.category-option { background: linear-gradient(145deg, #fffef8, #f8f5ea); }
+.category-option.chosen, .person-option.chosen { background: linear-gradient(135deg, #fff1dc, #f5ddc2); }
+.buddy-panel { background: linear-gradient(145deg, #fffdf5, #f3eedc); }

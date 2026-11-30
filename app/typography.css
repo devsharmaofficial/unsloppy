@@ -1,0 +1,105 @@
+/* One type system: expressive editorial titles, friendly compact headings,
+   and quiet, legible interface copy. Fonts are served locally. */
+:root {
+  --font-editorial: 'Fraunces', Georgia, serif;
+  --type-caption: 12px;
+  --type-label: 14px;
+  --type-body: 16px;
+  --type-title: clamp(44px, 5.6vw, 76px);
+}
+body { letter-spacing: -.012em; }
+h1, h2, h3, h4 { text-wrap: balance; }
+h1, h2 {
+  font-family: var(--font-editorial);
+  font-weight: 450;
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 35, 'WONK' 1;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+em { font-family: var(--font-editorial); letter-spacing: -.035em; font-weight: 450; }
+p { text-wrap: pretty; }
+button, input, textarea, select { letter-spacing: -.01em; }
+input:not([type=checkbox]):not([type=file]), textarea, select { font-size: 16px; line-height: 1.5; }
+input::placeholder, textarea::placeholder { color: #777366; opacity: 1; }
+label, legend { font-size: 14px; font-weight: 600; line-height: 1.5; }
+.button, .text-link, .desktop-nav a, .workspace-link, .footer-links a, .back-link {
+  font-weight: 500; letter-spacing: -.015em;
+}
+.button { font-weight: 600; }
+.desktop-nav a, .workspace-link, .footer-links a, .back-link { font-size: 14px; }
+.eyebrow, .tiny-label { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .11em; line-height: 1.5; }
+.page-intro h1, .workspace-heading h1 { font-size: var(--type-title); letter-spacing: -.045em; line-height: 1.08; }
+.page-intro p, .workspace-heading p, .builder-lead, .step-explanation>p, .join-hero p { font-size: 17px; line-height: 1.7; }
+.page-intro h1 em, .join-hero h1 em { color: #b34c31; }
+.section-heading h2, .more-creators h2 { font-size: clamp(34px, 3.8vw, 52px); }
+.task-card h3, .process-list h3, .project-row h3 { font-size: 25px; letter-spacing: -.035em; line-height: 1.18; }
+.task-card p, .creator-card-body>p, .process-list p { font-size: 15px; line-height: 1.65; }
+.creator-identity strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
+.creator-identity small, .card-meta>span, .card-meta small { font-size: 12px; line-height: 1.5; }
+.card-meta>strong, .booking-price, .project-budget strong, .workspace-summary strong { font-variant-numeric: lining-nums tabular-nums; }
+.card-meta>strong { font-size: 18px; font-weight: 600; letter-spacing: -.03em; }
+.profile-heading h1 { font-size: clamp(40px, 4.5vw, 60px); line-height: 1.12; }
+.profile-heading .eyebrow, .booking-card .eyebrow { font-size: 11px; }
+.profile-line { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.2; }
+.profile-about h2, .content-panel h2, .preview-explainer h2 { font-size: 30px; letter-spacing: -.03em; }
+.profile-about p, .content-panel p, .faq-list details>p { font-size: 16px; line-height: 1.75; }
+.booking-price { font-family: var(--font-editorial); font-size: 58px; font-weight: 450; letter-spacing: -.045em; }
+.booking-facts span { font-size: 14px; }
+.builder-main h1 { font-size: clamp(38px, 3.7vw, 50px); letter-spacing: -.04em; line-height: 1.13; }
+.builder-main .eyebrow { font-size: 12px; }
+.builder-lead { font-size: 16px; }
+.companion-bubble { font-family: var(--font-display); font-size: 16px; letter-spacing: -.015em; line-height: 1.45; }
+.builder-side li button { font-size: 14px; }
+.builder-side>p.journey-label { font-size: 11px; }
+.builder-side>small, .builder-bottom>span { font-size: 12px; line-height: 1.5; }
+.category-option strong { font-family: var(--font-editorial); font-size: 27px; font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+.category-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.category-option { min-width: 0; }
+.category-option small, .vibe-card>small { font-size: 13px; line-height: 1.55; }
+.vibe-card>strong { font-family: var(--font-display); font-size: 17px; letter-spacing: -.02em; }
+.vibe-green, .paper-stack, .mini-photo span, .photo-stamp, .art-scribble { font-family: var(--font-editorial); }
+.review-title h2 { font-size: 29px; line-height: 1.2; }
+.review-description { font-size: 16px; line-height: 1.7; }
+.brief-review dl>div { font-size: 14px; }
+.small-note, .local-note, .sample-note, .field-helper, .review-notice p, .join-preview-note { font-size: 13px; font-weight: 400; line-height: 1.65; }
+.workspace-nav>a { font-size: 14px; }
+.workspace-summary strong { font-family: var(--font-editorial); font-size: 34px; letter-spacing: -.035em; }
+.workspace-summary span { font-size: 13px; line-height: 1.5; }
+.workspace-tip p { font-family: var(--font-editorial); font-size: 27px; line-height: 1.2; }
+.project-page-heading h1 { font-size: clamp(38px, 4.5vw, 60px); line-height: 1.15; }
+.project-row p, .status, .project-budget>span, .results-meta, .results-meta span:last-child { font-size: 13px; line-height: 1.5; }
+.project-budget small, .footer-bottom { font-size: 12px; }
+.empty-state h2 { font-size: clamp(32px, 3.5vw, 44px); line-height: 1.16; }
+.empty-state p { font-size: 16px; line-height: 1.7; }
+.step-explanation h2 { font-size: clamp(38px, 4.2vw, 56px); line-height: 1.12; }
+.join-hero h1 { font-size: clamp(66px, 7.6vw, 104px); letter-spacing: -.05em; line-height: 1.02; }
+.creator-values h2 { font-size: 30px; }
+.creator-poster>p { font-family: var(--font-editorial); font-size: clamp(36px, 4vw, 56px); font-weight: 450; line-height: 1.1; letter-spacing: -.035em; }
+.creator-values p { font-size: 16px; line-height: 1.7; }
+.creator-form h1 { font-size: clamp(38px, 4.2vw, 56px); line-height: 1.12; }
+.faq-list summary { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -.025em; line-height: 1.4; }
+.promise-card h2 { font-size: 32px; }
+@media(max-width:767px) {
+  .page-intro h1, .workspace-heading h1 { font-size: clamp(40px, 11vw, 58px); }
+  .page-intro p, .workspace-heading p, .join-hero p, .step-explanation>p { font-size: 16px; }
+  .category-option strong { font-size: 24px; }
+  .category-option small, .vibe-card>small { font-size: 12px; }
+  .category-option { min-height: 224px; }
+  .category-option .craft-object { width: 120px; }
+  .companion-bubble { font-size: 14px; }
+  .builder-main h1 { font-size: clamp(34px, 9.5vw, 44px); }
+  .builder-bottom>span { font-size: 12px; }
+  .builder-top>span:nth-child(2) { letter-spacing: .06em; }
+  .workspace-nav>a { font-size: 12px; }
+  .workspace-summary span { font-size: 12px; }
+  .workspace-summary strong { font-size: 30px; }
+  .project-row .status { font-size: 11px; }
+  .faq-list summary { font-size: 20px; }
+  .task-label { font-size: 12px; }
+  .creator-identity strong { font-size: 16px; }
+}
+.budget-field{margin-top:15px;gap:12px}.budget-label-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.budget-label-row label{font-size:16px;color:#2c3b2f}.budget-sound{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:5px 10px;border:1px solid #d9d3c5;border-radius:24px;color:#5b665a;font-size:12px}.budget-sound[aria-pressed=true]{color:#a9472c;border-color:#d87852;background:#fff1df}
+/* Rolling counter: Bencho's odometer motion, mapped to Unsloppy's paper, ink and signal colors. */
+.rct{--card:#fffdf7;--fill-on:#293a2e;--fill-slab:#fffdf7;--font-ui:var(--font-body);--ink:#293a2e;--pane-edge:#dfd8c9;--signal:#d45d3b;position:relative;display:flex;align-items:center;gap:0;padding:5px;border-radius:var(--rct-r);background:var(--fill-slab);color:var(--fill-on);width:100%;min-height:84px;box-shadow:0 0 0 2px #fffdf7,0 0 0 4px #d87852}.rct-btn{display:grid;place-items:center;width:46px;height:var(--rct-cell);flex:none;padding:0;border:0;border-radius:var(--rct-in);background:#f3eee4;color:inherit;cursor:pointer;transition:scale 200ms cubic-bezier(.3,.9,.4,1),background-color 160ms ease}.rct-btn:hover{background:#ebe3d5}.rct-btn:active{scale:.9;transition-duration:110ms}.rct-btn:focus-visible,.rct-num:focus-visible{outline:none;box-shadow:0 0 0 2px var(--fill-slab),0 0 0 4px var(--signal)}.rct-num{display:flex;align-items:center;justify-content:center;padding:0 10px;height:var(--rct-cell);font-family:var(--font-display);font-size:clamp(24px,4vw,34px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:var(--rct-cell);cursor:ns-resize;touch-action:none;user-select:none;border-radius:8px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);flex:1;min-width:0}.rct-pair{display:flex}.rct-col{width:0;opacity:0;overflow:hidden;height:var(--rct-cell);transition:width 320ms cubic-bezier(.3,1.2,.4,1),opacity 220ms ease}.rct-col[data-on]{width:.64em;opacity:1}.rct-strip{display:flex;flex-direction:column;align-items:center;will-change:transform}.rct-strip>span{height:var(--rct-cell)}.rct-sep{width:0;opacity:0;overflow:hidden;transition:width 320ms cubic-bezier(.3,1.2,.4,1),opacity 220ms ease}.rct-sep[data-on]{width:.26em;opacity:1}.rct-dollar{margin-right:.05em}.rct-unit{font:600 11px var(--font-body);letter-spacing:.08em;color:#777366;margin-left:8px;align-self:center}@media(max-width:520px){.rct-num{padding-inline:4px}.rct-unit{font-size:9px;margin-left:4px}.rct-btn{width:38px}}

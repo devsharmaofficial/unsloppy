@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795964127270,
+      "tag": "0000_auth-foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795974127270,
+      "tag": "0001_unique-member-email",
+      "breakpoints": true
+    }
+  ]
+}

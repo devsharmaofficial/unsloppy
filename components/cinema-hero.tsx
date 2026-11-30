@@ -1,0 +1,49 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {useReducedMotion} from 'motion/react';
+import {ArrowDown,ArrowUpRight,Pause,Play} from 'lucide-react';
+
+/** A full-height video hero that leaves the viewport with normal page scrolling. */
+export default function CinemaHero(){
+  const section=useRef<HTMLElement>(null);
+  const video=useRef<HTMLVideoElement>(null);
+  const reduce=useReducedMotion();
+  const [paused,setPaused]=useState(false);
+  const [playing,setPlaying]=useState(false);
+  const [failed,setFailed]=useState(false);
+  function toggleVideo(){
+    if(playing){setPaused(true);video.current?.pause();}
+    else{setPaused(false);void video.current?.play().catch(()=>setPlaying(false));}
+  }
+  useEffect(()=>{
+    const el=video.current;if(!el)return;
+    const update=()=>{
+      const rect=section.current?.getBoundingClientRect();
+      const visible=!!rect&&rect.bottom>0&&rect.top<innerHeight;
+      if(paused||reduce||document.hidden||!visible)el.pause();
+      else void el.play().catch(()=>setPlaying(false));
+    };
+    const observer=new IntersectionObserver(update,{threshold:0});
+    if(section.current)observer.observe(section.current);
+    document.addEventListener('visibilitychange',update);update();
+    return()=>{observer.disconnect();document.removeEventListener('visibilitychange',update);};
+  },[paused,reduce]);
+  return <section ref={section} className="cinema-scroll" aria-label="A human touch, in motion">
+    <div className="cinema-stage">
+      <div className="cinema-underlay" aria-hidden="true"/>
+      <div className="cinema-frame">
+        <video ref={video} className="cinema-film" muted loop playsInline preload="metadata" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}>
+          <source src="/video/unsloppy-home.mp4" type="video/mp4"/>
+        </video>
+        <div className="cinema-shade"/>
+        <div className="cinema-copy">
+          <span className="cinema-eyebrow"><span/> A CREATIVE PERSON FOR THE LITTLE THINGS</span>
+          <h1>Made human.<br/><em>Made yours.</em></h1>
+          <p>A post, a photo, a logo, a video. Find someone with the taste to make it feel like you.</p>
+          <div className="cinema-actions"><a href="/start" className="button cream large">Start a little thing <ArrowUpRight size={19}/></a><a href="/explore" className="cinema-secondary">Meet the creatives <ArrowUpRight size={17}/></a></div>
+        </div>
+        <div className="cinema-bottom"><a href="#your-things" className="cinema-scroll-link"><ArrowDown size={19}/><span>EXPLORE THE POSSIBILITIES</span></a><span className="cinema-film-label">UNSLOPPY · MADE WITH CARE</span><button className="cinema-pause" onClick={toggleVideo} aria-label={playing?'Pause background video':'Play background video'} disabled={!!reduce||failed}>{playing?<Pause size={16}/>:<Play size={16}/>}</button></div>
+      </div>
+    </div>
+  </section>;
+}
