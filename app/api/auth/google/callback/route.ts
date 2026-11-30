@@ -57,7 +57,7 @@ export async function GET(request: Request) {
     if (!tokenResponse.ok) {
       const errBody = await tokenResponse.text();
       console.error("Google token exchange error:", errBody);
-      return NextResponse.redirect(`${baseUrl}/sign-in?error=${encodeURIComponent("Failed to exchange Google authorization code.")}`);
+      return NextResponse.redirect(`${baseUrl}/sign-in?error=${encodeURIComponent(`Token exchange error: ${errBody}`)}`);
     }
 
     const tokens = (await tokenResponse.json()) as { access_token?: string; id_token?: string };
@@ -91,38 +91,62 @@ export async function GET(request: Request) {
     const googleId = profile.id;
 
     const db = getDb();
+
     // Check if member exists by googleId or email
     let member = await db
       .select()
       .from(members)
       .where(or(eq(members.googleId, googleId), eq(members.email, email)))
-      .get();
+      .get()
+      .catch((e) => {
+        console.warn("Lookup by googleId/email failed, retrying by email:", e);
+        return db.select().from(members).where(eq(members.email, email)).get();
+      });
 
     const now = Date.now();
 
     if (!member) {
-      // Create new member
+      // Create new member with a fallback passwordHash for SQLite NOT NULL constraint
       const newMember = {
         id: crypto.randomUUID(),
         name,
         email,
-        passwordHash: null,
+        passwordHash: `oauth:google:${googleId}`,
         role: "customer" as const,
         avatarUrl,
         googleId,
         createdAt: now,
         updatedAt: now,
       };
-      await db.insert(members).values(newMember);
+
+      try {
+        await db.insert(members).values(newMember);
+      } catch (insertErr) {
+        console.warn("Insert with googleId failed, falling back without googleId column:", insertErr);
+        // Fallback in case SQLite table schema in Turso doesn't have google_id column yet
+        await db.insert(members).values({
+          id: newMember.id,
+          name: newMember.name,
+          email: newMember.email,
+          passwordHash: newMember.passwordHash,
+          role: newMember.role,
+          avatarUrl: newMember.avatarUrl,
+          createdAt: newMember.createdAt,
+          updatedAt: newMember.updatedAt,
+        } as any);
+      }
       member = newMember;
     } else {
-      // Update existing member's googleId or avatar if missing
-      const updates: Partial<typeof members.$inferInsert> = { updatedAt: now };
-      if (!member.googleId) updates.googleId = googleId;
-      if (!member.avatarUrl && avatarUrl) updates.avatarUrl = avatarUrl;
-      if (!member.name && name) updates.name = name;
-
-      await db.update(members).set(updates).where(eq(members.id, member.id));
+      // Update existing member
+      try {
+        const updates: any = { updatedAt: now };
+        if (googleId) updates.googleId = googleId;
+        if (!member.avatarUrl && avatarUrl) updates.avatarUrl = avatarUrl;
+        if (!member.name && name) updates.name = name;
+        await db.update(members).set(updates).where(eq(members.id, member.id));
+      } catch (updateErr) {
+        console.warn("Could not update googleId on existing member:", updateErr);
+      }
     }
 
     // Create session
@@ -131,7 +155,8 @@ export async function GET(request: Request) {
     response.headers.set("Set-Cookie", sessionCookie(session.raw, session.expiresAt));
     return response;
   } catch (err) {
+    const errorMsg = err instanceof Error ? err.message : String(err);
     console.error("Google auth callback error:", err);
-    return NextResponse.redirect(`${baseUrl}/sign-in?error=${encodeURIComponent("An unexpected error occurred during Google sign in.")}`);
+    return NextResponse.redirect(`${baseUrl}/sign-in?error=${encodeURIComponent(errorMsg)}`);
   }
 }
