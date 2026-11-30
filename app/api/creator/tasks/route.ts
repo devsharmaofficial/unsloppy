@@ -1,6 +1,6 @@
 import {and,eq,isNull,or} from 'drizzle-orm';
 import {getDb} from '../../../../db';
-import {orders,members} from '../../../../db/schema';
+import {orders} from '../../../../db/schema';
 import {getCurrentMember} from '../../../../lib/auth-server';
 
 export async function GET(request:Request){

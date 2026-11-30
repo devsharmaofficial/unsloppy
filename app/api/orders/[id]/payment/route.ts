@@ -1,4 +1,4 @@
-import {and,eq} from 'drizzle-orm';
+import {eq} from 'drizzle-orm';
 import {getDb} from '../../../../../db';
 import {orders,payments} from '../../../../../db/schema';
 import {getCurrentMember} from '../../../../../lib/auth-server';

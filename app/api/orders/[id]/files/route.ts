@@ -1,4 +1,4 @@
-import {and,eq} from 'drizzle-orm';
+import {eq} from 'drizzle-orm';
 import {put} from '@vercel/blob';
 import {getDb} from '../../../../../db';
 import {files,orders} from '../../../../../db/schema';
