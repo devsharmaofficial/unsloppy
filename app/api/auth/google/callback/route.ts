@@ -133,13 +133,13 @@ export async function GET(request: Request) {
           avatarUrl: newMember.avatarUrl,
           createdAt: newMember.createdAt,
           updatedAt: newMember.updatedAt,
-        } as any);
+        });
       }
       member = newMember;
     } else {
       // Update existing member
       try {
-        const updates: any = { updatedAt: now };
+        const updates: { updatedAt: number; googleId?: string; avatarUrl?: string; name?: string } = { updatedAt: now };
         if (googleId) updates.googleId = googleId;
         if (!member.avatarUrl && avatarUrl) updates.avatarUrl = avatarUrl;
         if (!member.name && name) updates.name = name;
