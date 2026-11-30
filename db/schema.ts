@@ -30,6 +30,12 @@ export const deliveries=sqliteTable('deliveries',{
   id:text('id').primaryKey(),orderId:text('order_id').notNull().references(()=>orders.id),
   creatorId:text('creator_id').notNull().references(()=>members.id),note:text('note').notNull(),createdAt:integer('created_at').notNull(),
 });
+export const revisions=sqliteTable('revisions',{
+  id:text('id').primaryKey(),orderId:text('order_id').notNull().references(()=>orders.id),
+  deliveryId:text('delivery_id').references(()=>deliveries.id),requestedBy:text('requested_by').notNull().references(()=>members.id),
+  note:text('note').notNull(),status:text('status',{enum:['requested','addressed','cancelled']}).notNull().default('requested'),
+  createdAt:integer('created_at').notNull(),resolvedAt:integer('resolved_at'),
+},t=>[index('revisions_order').on(t.orderId,t.createdAt)]);
 export const files=sqliteTable('files',{
   id:text('id').primaryKey(),orderId:text('order_id').notNull().references(()=>orders.id),
   ownerId:text('owner_id').notNull().references(()=>members.id),deliveryId:text('delivery_id').references(()=>deliveries.id),
