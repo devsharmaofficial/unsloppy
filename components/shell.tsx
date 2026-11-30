@@ -138,6 +138,8 @@ export function Footer() {
           <Link href="/explore">Find your person</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/join">For creators</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Service</Link>
           <Link href="/help">Help & our promise</Link>
           <Link href="/sign-in">Sign in</Link>
           <Link href="/sign-up">Create account</Link>
