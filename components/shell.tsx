@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from './native-link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X, Heart, FolderOpen, LogIn, LogOut, User } from 'lucide-react';

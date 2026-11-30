@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from './native-link';
 import {Heart,PenLine,ImageIcon,Shapes,Film,Check,Plus} from 'lucide-react';
 import type {Creator} from '@/lib/marketplace';
 import {useStore} from './store';

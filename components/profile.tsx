@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from './native-link';
 import {Heart,Clock,Check,Globe,ChevronLeft} from 'lucide-react';
 import {type Creator,creators} from '@/lib/marketplace';
 import {Avatar,Tag,WorkArt,CreatorCard} from './ui-kit';

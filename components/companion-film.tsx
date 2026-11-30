@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import Link from 'next/link';
+import Link from './native-link';
 export default function CompanionFilm(){
  const ref=useRef<HTMLVideoElement>(null);const [muted,setMuted]=useState(false);const [playing,setPlaying]=useState(false);
  useEffect(()=>{const v=ref.current;if(!v)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');const start=()=>{if(!v||reduce.matches)return;v.muted=false;void v.play().catch(()=>{v.muted=true;setMuted(true);void v.play().catch(()=>{});});};const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting)start();else v.pause();},{threshold:.45});observer.observe(v);const stop=()=>{if(document.hidden)v.pause();};document.addEventListener('visibilitychange',stop);return()=>{observer.disconnect();document.removeEventListener('visibilitychange',stop);};},[]);

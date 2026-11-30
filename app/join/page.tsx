@@ -1,6 +1,6 @@
 'use client';
 import {useState,useEffect} from 'react';
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {Check,PenLine,Heart,ChevronLeft} from 'lucide-react';
 import {useStore} from '@/components/store';
 import {Mark,CategoryIcon} from '@/components/ui-kit';

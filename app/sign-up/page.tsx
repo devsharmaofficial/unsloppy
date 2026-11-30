@@ -1,6 +1,6 @@
 'use client';
 import { Suspense, useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import { useSearchParams } from 'next/navigation';
 import { GoogleSignInButton } from '@/components/google-sign-in-button';
 

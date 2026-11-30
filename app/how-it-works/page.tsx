@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {PenLine,Check,MessageCircle,Heart,FileText} from 'lucide-react';
 import {Mark} from '@/components/ui-kit';
 export const metadata={title:'How it works'};

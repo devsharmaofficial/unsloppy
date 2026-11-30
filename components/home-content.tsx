@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from './native-link';
 import {motion,useReducedMotion} from 'motion/react';
 import {MousePointer2,Smile,MessageCircle,HandHeart} from 'lucide-react';
 import CinemaHero from './cinema-hero';

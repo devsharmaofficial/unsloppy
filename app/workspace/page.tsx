@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import { useState } from 'react';
 import { Plus, FolderOpen, Heart, PenLine, LogOut, User } from 'lucide-react';
 import { useStore } from '@/components/store';

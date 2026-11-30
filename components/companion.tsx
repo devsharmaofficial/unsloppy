@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import Link from 'next/link';
+import Link from './native-link';
 import {X,Volume2,VolumeX} from 'lucide-react';
 export function CompanionFace({mood='happy'}:{mood?:string}) {
  return <svg className={`buddy-face mood-${mood}`} viewBox="0 0 512 512" aria-hidden="true">
