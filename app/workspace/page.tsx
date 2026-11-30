@@ -66,7 +66,7 @@ export default function Page() {
         </Link>
       </div>
 
-      <div className="workspace-layout">
+      <div id="briefs" className="workspace-layout">
         <aside className="workspace-nav">
           <Link href="/workspace" className="active">
             <FolderOpen size={18} />
