@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   other: {
     "page-type": "software",
     "site-kind": "software",
+    "google-site-verification": "70e9d332b437d79d",
   },
   icons: {
     icon: "/favicon.svg",
