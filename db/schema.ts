@@ -30,6 +30,9 @@ export const deliveries=sqliteTable('deliveries',{
   id:text('id').primaryKey(),orderId:text('order_id').notNull().references(()=>orders.id),
   creatorId:text('creator_id').notNull().references(()=>members.id),note:text('note').notNull(),createdAt:integer('created_at').notNull(),
 });
+export const payments=sqliteTable('payments',{
+  id:text('id').primaryKey(),orderId:text('order_id').notNull().references(()=>orders.id),provider:text('provider').notNull(),providerPaymentId:text('provider_payment_id'),idempotencyKey:text('idempotency_key').notNull(),amountCents:integer('amount_cents').notNull(),currency:text('currency').notNull().default('USD'),status:text('status',{enum:['pending','paid','failed','refunded']}).notNull().default('pending'),createdAt:integer('created_at').notNull(),updatedAt:integer('updated_at').notNull(),
+},t=>[uniqueIndex('payments_idempotency').on(t.idempotencyKey),uniqueIndex('payments_provider_id').on(t.providerPaymentId),index('payments_order').on(t.orderId,t.createdAt)]);
 export const revisions=sqliteTable('revisions',{
   id:text('id').primaryKey(),orderId:text('order_id').notNull().references(()=>orders.id),
   deliveryId:text('delivery_id').references(()=>deliveries.id),requestedBy:text('requested_by').notNull().references(()=>members.id),
