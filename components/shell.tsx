@@ -79,6 +79,7 @@ export function Header() {
             <FolderOpen size={18} />
             My space
           </Link>
+          {member?.role === 'creator' && <Link className="workspace-link desktop-only" href="/creator">Creator desk</Link>}
           <Link href="/start" className="button primary header-cta">
             Start a task
           </Link>
