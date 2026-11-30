@@ -26,9 +26,9 @@ Home, creator discovery, creator profiles, saved creators, five-step brief build
 - `lib/files.ts`: local IndexedDB reference attachments.
 - `docs/RESEARCH.md`: research sources and production architecture roadmap.
 
-## Current boundary
+## Production workflow boundary
 
-This is a functional frontend preview. Creators and prices are illustrative. Briefs, references, favorites, and profile drafts stay in the browser. No live accounts, creator messaging, bookings, or payments. Export important briefs and retain original reference files.
+The authenticated workflow now includes persistent orders in Turso, creator task claiming, delivery and revision state transitions, private Vercel Blob file endpoints, creator profile persistence, completion ratings, and idempotent payment records with a verified webhook boundary. Configure the variables in `.env.example` in Vercel before enabling file uploads or payment checkout. The payment route intentionally fails closed until a provider secret is present.
 
 ## Verification
 
