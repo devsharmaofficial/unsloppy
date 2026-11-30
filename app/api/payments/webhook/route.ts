@@ -1,6 +1,6 @@
 import {eq} from 'drizzle-orm';
 import {getDb} from '../../../../db';
-import {orders,payments} from '../../../../db/schema';
+import {payments} from '../../../../db/schema';
 
 export async function POST(request:Request){
  if(!process.env.PAYMENT_WEBHOOK_SECRET)return Response.json({error:'Payment webhook is not configured.'},{status:503});
