@@ -67,10 +67,10 @@ export function Header() {
                   </button>
                 </div>
               ) : (
-                <Link href="/sign-in" className="header-signin desktop-only">
+                <a href="/sign-in" className="header-signin desktop-only">
                   <LogIn size={17} />
                   <span>Sign in</span>
-                </Link>
+                </a>
               )}
             </>
           )}
@@ -109,10 +109,10 @@ export function Header() {
               Sign out ({member.name})
             </button>
           ) : (
-            <Link href="/sign-in" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <a href="/sign-in" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <LogIn size={18} />
               Sign in
-            </Link>
+            </a>
           )}
           <Link href="/start" className="button primary">
             Start a task
