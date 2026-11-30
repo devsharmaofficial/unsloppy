@@ -1,6 +1,6 @@
 'use client';
 import Link from '@/components/native-link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus, FolderOpen, Heart, PenLine, LogOut, User } from 'lucide-react';
 import { useStore } from '@/components/store';
 import { useAuth } from '@/components/auth-context';
@@ -11,6 +11,8 @@ export default function Page() {
   const { data, ready } = useStore();
   const { member, logout } = useAuth();
   const [filter, setFilter] = useState('All');
+  const [serverOrders, setServerOrders] = useState<Array<{id:string;title:string;status:string;category:string;budgetCents:number}>>([]);
+  useEffect(() => { if (!member) return; void fetch('/api/orders').then(async r => { if (!r.ok) return; const b = await r.json() as {orders?: typeof serverOrders}; setServerOrders(b.orders ?? []); }).catch(() => undefined); }, [member]);
   const projects = data.projects.filter((p) =>
     filter === 'All' ? p.status !== 'Archived' : p.status === filter
   );
@@ -136,7 +138,7 @@ export default function Page() {
 
           {!ready ? (
             <p>Opening your space…</p>
-          ) : projects.length ? (
+          ) : projects.length || serverOrders.length ? (
             <div className="project-list">
               {projects.map((p) => (
                 <Link href={`/workspace/${p.id}`} className="project-row" key={p.id}>
@@ -161,6 +163,13 @@ export default function Page() {
                     </p>
                   </div>
                   <span className={`status status-${p.status.toLowerCase()}`}>{p.status}</span>
+                </Link>
+              ))}
+              {serverOrders.map((order) => (
+                <Link href={`/workspace/order/${order.id}`} className="project-row" key={`server-${order.id}`}>
+                  <span className="category-option-icon yellow"><CategoryIcon kind={order.category} /></span>
+                  <div><span className="tiny-label">{categoryName(order.category)} · ${Math.round(order.budgetCents / 100)} USD</span><h3>{order.title}</h3><p>Saved request · {order.status.replace('_', ' ')}</p></div>
+                  <span className={`status status-${order.status}`}>{order.status.replace('_', ' ')}</span>
                 </Link>
               ))}
             </div>
