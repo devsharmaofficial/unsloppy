@@ -1,9 +1,9 @@
 import { eq, or } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { getDb } from "../../../../db";
-import { members } from "../../../../db/schema";
-import { createSession, sessionCookie } from "../../../../lib/auth-server";
+import { getDb } from "@/db";
+import { members } from "@/db/schema";
+import { createSession, sessionCookie } from "@/lib/auth-server";
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
