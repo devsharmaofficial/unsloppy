@@ -15,7 +15,7 @@ export function BriefCompanion({step,selected}:{step:number;selected:boolean}) {
   const messages=['Little task. Big potential.','Messy notes? My favorite.','Now it’s feeling like you.','Find someone who gets it.','Look at that. You made a brief.'];
   return <div className={`brief-companion ${selected?'companion-happy':''}`}>
     <div className="companion-aura"/>
-    <div className="companion-body"><CompanionFace mood={selected?"celebrate":step===1?"thinking":"happy"}/></div>
+    <div className="companion-body" key={`${step}-${selected}`}><CompanionFace mood={step===4?'celebrate':step===1?'thinking':step===0&&selected?'celebrate':'happy'}/></div>
     <div className="companion-shadow"/>
     <p className="companion-bubble" aria-live="polite">{step===0&&selected?'Nice choice. Let’s make it yours.':messages[step]}</p>
   </div>;

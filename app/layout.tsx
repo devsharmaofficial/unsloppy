@@ -4,6 +4,7 @@ import "./polish.css";
 import "./cinema.css";
 import "./typography.css";
 import "./companion.css";
+import "./companion-reactions.css";
 import "./companion-home.css";
 import "./materials.css";
 import {CompanionHelper} from "@/components/companion";

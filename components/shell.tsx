@@ -57,7 +57,7 @@ export function Header() {
                     )}
                     <span>{member.name.split(' ')[0]}</span>
                   </Link>
-                  <button
+                  <button type="button"
                     onClick={() => logout()}
                     className="icon-button"
                     title="Sign out"
@@ -82,7 +82,7 @@ export function Header() {
           <Link href="/start" className="button primary header-cta">
             Start a task
           </Link>
-          <button
+          <button type="button"
             className="icon-button menu-toggle"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -101,7 +101,7 @@ export function Header() {
           <Link href="/saved">Saved creators</Link>
           <Link href="/workspace">My space</Link>
           {member ? (
-            <button
+            <button type="button"
               onClick={() => logout()}
               style={{ textAlign: 'left', padding: '12px 0', display: 'flex', alignItems: 'center', gap: '8px' }}
             >

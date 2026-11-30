@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Unsloppy companion logo</title>
+  <desc id="description">A warm coral five-petal flower with a happy face on a pale butter-yellow tile.</desc>
+  <g id="tile"><rect width="512" height="512" rx="116" fill="#F7E8AC"/></g>
+  <ellipse id="ground-shadow" cx="256" cy="424" rx="83" ry="10" fill="#D2AD79" opacity=".35"/>
+  <g id="flower" transform="rotate(-7 256 242)">
+    <g id="flower-depth" fill="#BD3C2B" transform="translate(0 13)">
+      <ellipse cx="256" cy="153" rx="56" ry="83"/>
+      <ellipse cx="340" cy="213" rx="56" ry="83" transform="rotate(72 340 213)"/>
+      <ellipse cx="308" cy="313" rx="56" ry="83" transform="rotate(144 308 313)"/>
+      <ellipse cx="204" cy="313" rx="56" ry="83" transform="rotate(216 204 313)"/>
+      <ellipse cx="172" cy="213" rx="56" ry="83" transform="rotate(288 172 213)"/>
+      <circle cx="256" cy="240" r="76"/>
+    </g>
+    <g id="flower-face-shape" fill="#E54832">
+      <ellipse cx="256" cy="153" rx="56" ry="83"/>
+      <ellipse cx="340" cy="213" rx="56" ry="83" transform="rotate(72 340 213)"/>
+      <ellipse cx="308" cy="313" rx="56" ry="83" transform="rotate(144 308 313)"/>
+      <ellipse cx="204" cy="313" rx="56" ry="83" transform="rotate(216 204 313)"/>
+      <ellipse cx="172" cy="213" rx="56" ry="83" transform="rotate(288 172 213)"/>
+      <circle cx="256" cy="240" r="76"/>
+    </g>
+    <g id="face" fill="#472E28">
+      <ellipse id="left-eye" cx="225" cy="230" rx="7" ry="11"/>
+      <ellipse id="right-eye" cx="287" cy="230" rx="7" ry="11"/>
+      <path id="smile" d="M221 267C237 276 275 276 291 267C287 297 273 310 256 310C239 310 225 297 221 267Z"/>
+    </g>
+    <g id="cheeks" fill="#FF9C79">
+      <ellipse cx="198" cy="269" rx="15" ry="8"/>
+      <ellipse cx="314" cy="269" rx="15" ry="8"/>
+    </g>
+  </g>
+</svg>

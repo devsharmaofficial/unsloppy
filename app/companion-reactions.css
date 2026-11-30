@@ -1,0 +1,12 @@
+/* Short reactions accompany questions; the character settles while people read. */
+.brief-companion .buddy-flower,.buddy-panel .buddy-flower{animation:buddy-greet 700ms var(--ease-out) both}
+.brief-companion .mood-thinking .buddy-flower,.buddy-panel .mood-thinking .buddy-flower{animation:buddy-ponder 1100ms var(--ease-out) both}
+.brief-companion .mood-celebrate .buddy-flower,.buddy-panel .mood-celebrate .buddy-flower{animation:buddy-cheer 850ms var(--ease-out) both}
+.buddy-expression>ellipse{transform-box:fill-box;transform-origin:center;animation:buddy-blink 4s 1.4s 2}
+@keyframes buddy-greet{0%{transform:translateY(12px) rotate(-12deg)}40%{transform:translateY(-12px) rotate(7deg)}70%{transform:translateY(3px) rotate(-4deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes buddy-ponder{0%,100%{transform:rotate(-9deg)}40%{transform:translateY(-6px) rotate(8deg)}75%{transform:rotate(-12deg)}}
+@keyframes buddy-cheer{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(8px) scale(1.04,.96)}55%{transform:translateY(-26px) rotate(12deg) scale(.98,1.02)}80%{transform:translateY(3px) rotate(-5deg)}100%{transform:translateY(0) rotate(8deg)}}
+@keyframes buddy-blink{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@media(hover:hover) and (pointer:fine){.buddy-launch:hover .buddy-flower{transform:rotate(8deg)}}
+@media(max-width:767px){.builder-side{display:block!important}.builder-side>.journey-label,.builder-side>ol,.builder-side>small{display:none}.builder-side .brief-companion{margin-bottom:24px;padding:0;align-items:center}.builder-side .companion-bubble{font-size:14px;flex:1}.builder-side .companion-body{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.brief-companion .buddy-flower,.buddy-panel .buddy-flower,.buddy-expression>ellipse{animation:none}.buddy-launch:hover .buddy-flower{transform:none}}

@@ -32,7 +32,7 @@ export default function Page() {
         </div>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
           {member && (
-            <button
+            <button type="button"
               onClick={() => logout()}
               className="button outline compact"
               title="Sign out of your account"
@@ -49,11 +49,11 @@ export default function Page() {
       </div>
 
       <div className="workspace-summary">
-        <div>
+        <a href="#briefs" onClick={() => setFilter('All')}>
           <FolderOpen size={20} />
           <strong>{data.projects.filter((p) => p.status !== 'Archived').length}</strong>
           <span>Open briefs</span>
-        </div>
+        </a>
         <Link href="/saved">
           <Heart size={20} />
           <strong>{data.saved.length}</strong>
@@ -118,11 +118,11 @@ export default function Page() {
         </aside>
 
         <div>
-          <div className="list-heading">
+          <div className="list-heading" id="briefs">
             <h2>Your little things</h2>
             <div className="filter-chips">
               {['All', 'Draft', 'Ready', 'Archived'].map((s) => (
-                <button
+                <button type="button"
                   key={s}
                   className={filter === s ? 'chip active' : 'chip'}
                   onClick={() => setFilter(s)}

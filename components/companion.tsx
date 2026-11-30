@@ -1,10 +1,24 @@
 'use client';
-import {useState,useId} from 'react';
+import {useState} from 'react';
 import Link from 'next/link';
 import {X,Volume2,VolumeX} from 'lucide-react';
 export function CompanionFace({mood='happy'}:{mood?:string}) {
- const id=useId().replaceAll(':','');
- return <svg className={`buddy-face mood-${mood}`} viewBox="0 0 200 210" aria-hidden="true"><defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ffb077"/><stop offset=".35" stopColor="#fa7549"/><stop offset="1" stopColor="#d44829"/></linearGradient></defs><ellipse cx="100" cy="192" rx="48" ry="8" fill="#68432a" opacity=".13"/><g className="buddy-flower"><g stroke="#b83d26" strokeWidth="39" strokeLinecap="round">{[0,60,120,180,240,300].map(a=><path key={a} d="M100 104V47" transform={`rotate(${a} 100 104)`}/>)}</g><g stroke={`url(#${id})`} strokeWidth="38" strokeLinecap="round">{[0,60,120,180,240,300].map(a=><path key={a} d="M100 96V39" transform={`rotate(${a} 100 96)`}/>)}</g><g fill="#513025"><ellipse cx="82" cy="88" rx="5" ry={mood==='thinking'?4:8}/><ellipse cx="118" cy="88" rx="5" ry={mood==='celebrate'?3:8}/>{mood==='thinking'?<ellipse cx="101" cy="111" rx="7" ry="5"/>:<path d="M82 108 Q100 116 120 108 Q117 137 100 134 Q84 133 82 108"/>}</g><ellipse cx="67" cy="106" rx="9" ry="5" fill="#ffbd90" opacity=".65"/><ellipse cx="132" cy="106" rx="9" ry="5" fill="#ffbd90" opacity=".65"/></g></svg>
+ return <svg className={`buddy-face mood-${mood}`} viewBox="0 0 512 512" aria-hidden="true">
+  <ellipse cx="256" cy="424" rx="83" ry="10" fill="#D2AD79" opacity=".35"/>
+  <g className="buddy-flower" transform="rotate(-7 256 242)">
+   <g fill="#BD3C2B" transform="translate(0 13)">
+    <ellipse cx="256" cy="153" rx="56" ry="83"/><ellipse cx="340" cy="213" rx="56" ry="83" transform="rotate(72 340 213)"/><ellipse cx="308" cy="313" rx="56" ry="83" transform="rotate(144 308 313)"/><ellipse cx="204" cy="313" rx="56" ry="83" transform="rotate(216 204 313)"/><ellipse cx="172" cy="213" rx="56" ry="83" transform="rotate(288 172 213)"/><circle cx="256" cy="240" r="76"/>
+   </g>
+   <g fill="#E54832">
+    <ellipse cx="256" cy="153" rx="56" ry="83"/><ellipse cx="340" cy="213" rx="56" ry="83" transform="rotate(72 340 213)"/><ellipse cx="308" cy="313" rx="56" ry="83" transform="rotate(144 308 313)"/><ellipse cx="204" cy="313" rx="56" ry="83" transform="rotate(216 204 313)"/><ellipse cx="172" cy="213" rx="56" ry="83" transform="rotate(288 172 213)"/><circle cx="256" cy="240" r="76"/>
+   </g>
+   <g className="buddy-expression" fill="#472E28">
+    <ellipse cx="225" cy="230" rx="7" ry={mood==='thinking'?6:11}/><ellipse cx="287" cy="230" rx="7" ry={mood==='celebrate'?5:11}/>
+    {mood==='thinking'?<ellipse cx="256" cy="279" rx="10" ry="7"/>:<path d="M221 267C237 276 275 276 291 267C287 297 273 310 256 310C239 310 225 297 221 267Z"/>}
+   </g>
+   <g fill="#FF9C79"><ellipse cx="198" cy="269" rx="15" ry="8"/><ellipse cx="314" cy="269" rx="15" ry="8"/></g>
+  </g>
+ </svg>
 }
 const answers=[{q:'Help me start',a:'Start with one small thing. Choose words, photos, design, or video. Rough notes are enough.',href:'/start',label:'Start my brief'},{q:'Find my person',a:'Explore the sample creatives by craft and style. Save the people whose work feels like you.',href:'/explore',label:'Meet the creatives'},{q:'Where is my work?',a:'Your briefs live in My space on this device. This preview does not send work to creators or take payments.',href:'/workspace',label:'Open my space'}];
 export function CompanionHelper(){const [open,setOpen]=useState(false);const [sound,setSound]=useState(false);const [choice,setChoice]=useState(-1);const [thinking,setThinking]=useState(false);
