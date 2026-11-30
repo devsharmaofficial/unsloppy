@@ -1,8 +1,155 @@
 'use client';
 import Link from 'next/link';
-import {usePathname} from 'next/navigation';
-import {useEffect,useState} from 'react';
-import {Menu,X,Heart,FolderOpen} from 'lucide-react';
-import {Mark} from './ui-kit';
-export function Header(){const path=usePathname();const [open,setOpen]=useState(false);useEffect(()=>setOpen(false),[path]);useEffect(()=>{if(!open)return;function key(e:KeyboardEvent){if(e.key==='Escape')setOpen(false);}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[open]);return <header className="site-header"><div className="header-inner"><a href="/" className="wordmark" aria-label="Unsloppy home"><Mark/>unsloppy</a><nav className="desktop-nav" aria-label="Main"><a href="/explore" aria-current={path==='/explore'?'page':undefined}>Find your person</a><a href="/how-it-works" aria-current={path==='/how-it-works'?'page':undefined}>How it works</a><a href="/join" aria-current={path==='/join'?'page':undefined}>For creators</a></nav><div className="header-actions"><a className="icon-button desktop-only" href="/saved" aria-label="Saved creators"><Heart size={20}/></a><a className="workspace-link" href="/workspace"><FolderOpen size={18}/>My space</a><a href="/start" className="button primary header-cta">Start a task</a><button className="icon-button menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mobile-menu">{open?<X/>:<Menu/>}</button></div></div>{open&&<nav id="mobile-menu" className="mobile-nav" aria-label="Mobile"><a href="/explore">Find your person</a><a href="/how-it-works">How it works</a><a href="/join">For creators</a><a href="/saved">Saved creators</a><a href="/workspace">My space</a><a href="/start" className="button primary">Start a task</a></nav>}</header>;}
-export function Footer(){return <footer className="site-footer"><div className="container footer-top"><div><Link className="wordmark" href="/"><Mark/>unsloppy</Link><p>A little help. A lot more you.</p></div><div className="footer-links"><Link href="/explore">Find your person</Link><Link href="/how-it-works">How it works</Link><Link href="/join">For creators</Link><Link href="/help">Help & our promise</Link></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Unsloppy</span><span>Product preview · Sample creators · No payments</span><a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Photographs via Unsplash</a></div></footer>;}
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { Menu, X, Heart, FolderOpen, LogIn, LogOut, User } from 'lucide-react';
+import { Mark } from './ui-kit';
+import { useAuth } from './auth-context';
+
+export function Header() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const { member, loading, logout } = useAuth();
+
+  useEffect(() => setOpen(false), [path]);
+
+  useEffect(() => {
+    if (!open) return;
+    function key(e: KeyboardEvent) {
+      if (e.key === 'Escape') setOpen(false);
+    }
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [open]);
+
+  return (
+    <header className="site-header">
+      <div className="header-inner">
+        <Link href="/" className="wordmark" aria-label="Unsloppy home">
+          <Mark />
+          unsloppy
+        </Link>
+        <nav className="desktop-nav" aria-label="Main">
+          <Link href="/explore" aria-current={path === '/explore' ? 'page' : undefined}>
+            Find your person
+          </Link>
+          <Link href="/how-it-works" aria-current={path === '/how-it-works' ? 'page' : undefined}>
+            How it works
+          </Link>
+          <Link href="/join" aria-current={path === '/join' ? 'page' : undefined}>
+            For creators
+          </Link>
+        </nav>
+        <div className="header-actions">
+          <Link className="icon-button desktop-only" href="/saved" aria-label="Saved creators">
+            <Heart size={20} />
+          </Link>
+
+          {!loading && (
+            <>
+              {member ? (
+                <div className="user-nav-item desktop-only">
+                  <Link href="/workspace" className="workspace-link" title={member.email}>
+                    {member.avatarUrl ? (
+                      <img src={member.avatarUrl} alt={member.name} className="user-avatar-sm" />
+                    ) : (
+                      <User size={18} />
+                    )}
+                    <span>{member.name.split(' ')[0]}</span>
+                  </Link>
+                  <button
+                    onClick={() => logout()}
+                    className="icon-button"
+                    title="Sign out"
+                    aria-label="Sign out"
+                  >
+                    <LogOut size={17} />
+                  </button>
+                </div>
+              ) : (
+                <Link href="/sign-in" className="header-signin desktop-only">
+                  <LogIn size={17} />
+                  <span>Sign in</span>
+                </Link>
+              )}
+            </>
+          )}
+
+          <Link className="workspace-link desktop-only" href="/workspace">
+            <FolderOpen size={18} />
+            My space
+          </Link>
+          <Link href="/start" className="button primary header-cta">
+            Start a task
+          </Link>
+          <button
+            className="icon-button menu-toggle"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav id="mobile-menu" className="mobile-nav" aria-label="Mobile">
+          <Link href="/explore">Find your person</Link>
+          <Link href="/how-it-works">How it works</Link>
+          <Link href="/join">For creators</Link>
+          <Link href="/saved">Saved creators</Link>
+          <Link href="/workspace">My space</Link>
+          {member ? (
+            <button
+              onClick={() => logout()}
+              style={{ textAlign: 'left', padding: '12px 0', display: 'flex', alignItems: 'center', gap: '8px' }}
+            >
+              <LogOut size={18} />
+              Sign out ({member.name})
+            </button>
+          ) : (
+            <Link href="/sign-in" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <LogIn size={18} />
+              Sign in
+            </Link>
+          )}
+          <Link href="/start" className="button primary">
+            Start a task
+          </Link>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container footer-top">
+        <div>
+          <Link className="wordmark" href="/">
+            <Mark />
+            unsloppy
+          </Link>
+          <p>A little help. A lot more you.</p>
+        </div>
+        <div className="footer-links">
+          <Link href="/explore">Find your person</Link>
+          <Link href="/how-it-works">How it works</Link>
+          <Link href="/join">For creators</Link>
+          <Link href="/help">Help & our promise</Link>
+          <Link href="/sign-in">Sign in</Link>
+          <Link href="/sign-up">Create account</Link>
+        </div>
+      </div>
+      <div className="container footer-bottom">
+        <span>© {new Date().getFullYear()} Unsloppy</span>
+        <span>Product preview · Sample creators · No payments</span>
+        <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">
+          Photographs via Unsplash
+        </a>
+      </div>
+    </footer>
+  );
+}

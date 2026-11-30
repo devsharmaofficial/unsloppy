@@ -17,3 +17,11 @@
 .auth-divider span{padding:0 .8rem}
 .google-btn{background:var(--white);border-color:var(--line);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;gap:12px;font-weight:500}
 .google-btn:hover{background:#faf9f5;border-color:#ccc9be}
+.user-nav-item{display:flex;align-items:center;gap:6px}
+.user-avatar-sm{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.user-avatar-md{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.user-avatar-fallback{width:36px;height:36px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;color:var(--ink)}
+.header-signin{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:44px;color:var(--ink)}
+.header-signin:hover{color:var(--red)}
+.workspace-user-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white);margin-bottom:12px}
+.workspace-signin-card{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white);margin-bottom:12px}

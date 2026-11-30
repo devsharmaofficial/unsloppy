@@ -8,6 +8,7 @@ import "./companion-home.css";
 import "./materials.css";
 import {CompanionHelper} from "@/components/companion";
 import {StoreProvider} from '@/components/store';
+import {AuthProvider} from '@/components/auth-context';
 import {Header,Footer} from '@/components/shell';
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-type="software">
-      <body><StoreProvider><a className="skip-link" href="#main">Skip to content</a><Header/>{children}<Footer/><CompanionHelper/></StoreProvider></body>
+      <body><AuthProvider><StoreProvider><a className="skip-link" href="#main">Skip to content</a><Header/>{children}<Footer/><CompanionHelper/></StoreProvider></AuthProvider></body>
     </html>
   );
 }
