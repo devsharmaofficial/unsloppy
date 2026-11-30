@@ -1,17 +1,20 @@
 import { eq, or } from "drizzle-orm";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { getDb } from "@/db";
 import { members } from "@/db/schema";
 import { createSession, sessionCookie } from "@/lib/auth-server";
 
 export async function GET(request: Request) {
+  const reqHeaders = await headers();
+  const host = reqHeaders.get("x-forwarded-host") || reqHeaders.get("host");
+  const proto = reqHeaders.get("x-forwarded-proto") || "https";
+  const baseUrl = host ? `${proto}://${host}` : new URL(request.url).origin;
+
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
   const state = requestUrl.searchParams.get("state");
   const error = requestUrl.searchParams.get("error");
-
-  const baseUrl = requestUrl.origin;
 
   if (error) {
     return NextResponse.redirect(`${baseUrl}/sign-in?error=${encodeURIComponent(`Google sign-in error: ${error}`)}`);

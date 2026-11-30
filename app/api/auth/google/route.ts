@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -10,10 +10,15 @@ export async function GET(request: Request) {
     );
   }
 
-  const url = new URL(request.url);
-  const redirectUri = process.env.GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
+  // Derive public origin dynamically from x-forwarded headers or request URL
+  const reqHeaders = await headers();
+  const host = reqHeaders.get("x-forwarded-host") || reqHeaders.get("host");
+  const proto = reqHeaders.get("x-forwarded-proto") || "https";
+  const origin = host ? `${proto}://${host}` : new URL(request.url).origin;
 
-  // Cryptographically secure state and nonce
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI || `${origin}/api/auth/google/callback`;
+
+  // Cryptographically secure state
   const stateBytes = new Uint8Array(16);
   crypto.getRandomValues(stateBytes);
   const state = Array.from(stateBytes, (b) => b.toString(16).padStart(2, "0")).join("");
