@@ -32,7 +32,7 @@ export default function CinemaHero(){
     <div className="cinema-stage">
       <div className="cinema-underlay" aria-hidden="true"/>
       <div className="cinema-frame">
-        <video ref={video} className="cinema-film" muted loop playsInline preload="metadata" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}>
+        <video ref={video} className="cinema-film" muted loop playsInline preload="metadata" poster="/video/craft-poster.jpg" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}>
           <source src="/video/unsloppy-home.mp4" type="video/mp4"/>
         </video>
         <div className="cinema-shade"/>
