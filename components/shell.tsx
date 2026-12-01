@@ -148,7 +148,7 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Unsloppy</span>
-        <span>Product preview · Sample creators · No payments</span>
+        <span>Sample creators · Live requests require sign in</span>
         <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">
           Photographs via Unsplash
         </a>

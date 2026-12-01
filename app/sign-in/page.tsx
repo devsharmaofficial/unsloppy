@@ -31,7 +31,7 @@ function SignInForm() {
       });
       const b = (await r.json()) as { error?: string };
       if (!r.ok) throw new Error(b.error);
-      window.location.href = '/workspace';
+      window.location.href = searchParams.get('next') || '/workspace';
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not sign in.');
     } finally {

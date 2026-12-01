@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 
 export interface AuthMember {
   id: string;
@@ -26,6 +27,8 @@ const AuthContext = createContext<AuthContextType>({
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [member, setMember] = useState<AuthMember | null>(null);
   const [loading, setLoading] = useState(true);
+  const pathname = usePathname();
+  const router = useRouter();
 
   async function checkAuth() {
     try {
@@ -46,6 +49,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     checkAuth();
   }, []);
+
+  useEffect(() => {
+    if (loading || member) return;
+    const protectedRoute = pathname === '/saved' || pathname === '/creator' || pathname.startsWith('/workspace');
+    if (protectedRoute) router.replace(`/sign-in?next=${encodeURIComponent(pathname)}`);
+  }, [loading, member, pathname, router]);
 
   async function logout() {
     try {
