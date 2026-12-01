@@ -1,7 +1,7 @@
 'use client';
 import Link from './native-link';
 import {useState} from 'react';
-import {ChevronLeft,Download,FileText,Check,Archive,PenLine} from 'lucide-react';
+import {ChevronLeft,Download,FileText,Check,Archive,PenLine,ArrowUpRight} from 'lucide-react';
 import {useStore} from './store';
 import {Avatar,EmptyState,Tag} from './ui-kit';
 import {findCreator,categoryName,estimate,downloadText} from '@/lib/marketplace';

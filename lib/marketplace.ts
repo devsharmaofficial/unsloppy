@@ -20,6 +20,6 @@ export const categoryName = (id: string) => categories.find(c=>c.id===id)?.name 
 export type Attachment = {id:string;name:string;size:number;type:string};
 export type Brief = {category:Category|'';title:string;description:string;vibe:string;creatorId:string;budget:string;attachments:Attachment[]};
 export const emptyBrief: Brief = {category:'',title:'',description:'',vibe:'Warm & natural',creatorId:'',budget:'25',attachments:[]};
-export type Project = Brief & {id:string;createdAt:string;status:'Draft'|'Ready'|'Archived';notes:{id:string;text:string;at:string}[]};
+export type Project = Brief & {id:string;createdAt:string;status:'Draft'|'Ready'|'Archived';notes:{id:string;text:string;at:string}[];serverOrderId?:string};
 export function estimate(brief: Brief) {return findCreator(brief.creatorId)?.price ?? Number(brief.budget);}
 export function downloadText(name:string,text:string) {const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
