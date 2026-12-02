@@ -2,7 +2,7 @@
 
 ## Preview
 
-Open `public/video/unsloppy-product-film.html` in a browser, or visit `/video/unsloppy-product-film.html` while the site is running. Click **Play the film** to begin; browser audio is opt-in through **Sound off**.
+The homepage now uses the supplied `companion-hype-1080p.mp4` motion film directly. The previous standalone product-film preview was removed so it cannot be loaded accidentally.
 
 ## Story, 37 seconds
 
