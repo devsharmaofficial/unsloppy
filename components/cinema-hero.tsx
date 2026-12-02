@@ -33,15 +33,15 @@ export default function CinemaHero(){
     <div className="cinema-stage">
       <div className="cinema-underlay" aria-hidden="true"/>
       <div className="cinema-frame">
-        <video ref={video} className="cinema-film" muted loop playsInline preload="metadata" poster="/video/craft-poster.jpg" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}>
-          <source src="/video/unsloppy-home.mp4" type="video/mp4"/>
+        <video ref={video} className="cinema-film" muted loop playsInline preload="metadata" poster="/video/companion-hype-poster.jpg" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}>
+          <source src="/video/companion-hype-1080p.mp4" type="video/mp4"/>
         </video>
         <div className="cinema-shade"/>
         <div className="cinema-copy">
-          <span className="cinema-eyebrow"><span/> A CREATIVE PERSON FOR THE LITTLE THINGS</span>
-          <h1>Made human.<br/><em>Made yours.</em></h1>
-          <p>A post, a photo, a logo, a video. Find someone with the taste to make it feel like you.</p>
-          <div className="cinema-actions"><Link href="/start" className="button cream large">Start a little thing <ArrowUpRight size={19} aria-hidden="true"/></Link><Link href="/explore" className="cinema-secondary">Meet the creatives <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
+          <span className="cinema-eyebrow"><span/> SMALL CREATIVE TASKS, MADE WITH TASTE</span>
+          <h1>Your idea.<br/><em>Made yours.</em></h1>
+          <p>Bring a rough post, photo, logo, or video. Find a human creative who gets the feeling.</p>
+          <div className="cinema-actions"><Link href="/start" className="button cream large">Start a small task <ArrowUpRight size={19} aria-hidden="true"/></Link><Link href="/explore" className="cinema-secondary">See creative styles <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
         </div>
         <div className="cinema-bottom"><a href="#your-things" className="cinema-scroll-link"><ArrowDown size={19} aria-hidden="true"/><span>EXPLORE THE POSSIBILITIES</span></a><span className="cinema-film-label">UNSLOPPY · MADE WITH CARE</span><button type="button" className="cinema-pause" onClick={toggleVideo} aria-label={playing?'Pause background video':'Play background video'} disabled={!!reduce||failed}>{playing?<Pause size={16} aria-hidden="true"/>:<Play size={16} aria-hidden="true"/>}</button></div>
       </div>
