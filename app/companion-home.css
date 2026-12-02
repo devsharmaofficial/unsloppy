@@ -12,3 +12,34 @@ body:has(.cinema-home) .cinema-scroll {
   margin-top: 0;
   border-top: 0;
 }
+.home-clarity {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.home-clarity-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: start;
+}
+.home-clarity-grid h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+}
+.home-clarity-grid > div:first-child > p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 480px;
+}
+.home-clarity-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 18px;
+}
+@media (max-width: 900px) {
+  .home-clarity-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

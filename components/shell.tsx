@@ -51,13 +51,21 @@ export function Header() {
                 <div className="user-nav-item desktop-only">
                   <Link href="/workspace" className="workspace-link" title={member.email}>
                     {member.avatarUrl ? (
-                      <img src={member.avatarUrl} alt={member.name} className="user-avatar-sm" />
+                      <img
+                        src={member.avatarUrl}
+                        alt={member.name}
+                        className="user-avatar-sm"
+                        width={28}
+                        height={28}
+                        decoding="async"
+                      />
                     ) : (
                       <User size={18} />
                     )}
                     <span>{member.name.split(' ')[0]}</span>
                   </Link>
-                  <button type="button"
+                  <button
+                    type="button"
                     onClick={() => logout()}
                     className="icon-button"
                     title="Sign out"
@@ -79,11 +87,16 @@ export function Header() {
             <FolderOpen size={18} />
             My space
           </Link>
-          {member?.role === 'creator' && <Link className="workspace-link desktop-only" href="/creator">Creator desk</Link>}
+          {member?.role === 'creator' && (
+            <Link className="workspace-link desktop-only" href="/creator">
+              Creator desk
+            </Link>
+          )}
           <Link href="/start" className="button primary header-cta">
             Start a task
           </Link>
-          <button type="button"
+          <button
+            type="button"
             className="icon-button menu-toggle"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -102,9 +115,16 @@ export function Header() {
           <Link href="/saved">Saved creators</Link>
           <Link href="/workspace">My space</Link>
           {member ? (
-            <button type="button"
+            <button
+              type="button"
               onClick={() => logout()}
-              style={{ textAlign: 'left', padding: '12px 0', display: 'flex', alignItems: 'center', gap: '8px' }}
+              style={{
+                textAlign: 'left',
+                padding: '12px 0',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              }}
             >
               <LogOut size={18} />
               Sign out ({member.name})
@@ -141,7 +161,7 @@ export function Footer() {
           <Link href="/join">For creators</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
-          <Link href="/help">Help & our promise</Link>
+          <Link href="/help">Help &amp; our promise</Link>
           <Link href="/sign-in">Sign in</Link>
           <Link href="/sign-up">Create account</Link>
         </div>
@@ -149,7 +169,7 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Unsloppy</span>
         <span>Sample creators · Live requests require sign in</span>
-        <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">
+        <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">
           Photographs via Unsplash
         </a>
       </div>

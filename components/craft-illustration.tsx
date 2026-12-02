@@ -5,7 +5,7 @@ import {Mark} from './ui-kit';
 export function CraftIllustration({kind}:{kind:string}) {
   return <div className={`craft-object craft-${kind}`} aria-hidden="true">
     {kind==='writing'?<><div className="craft-paper"><span>dear world,</span><i/><i/><i/><b>hello, you.</b></div><div className="craft-pencil"/></>:
-    kind==='photo'?<><div className="craft-polaroid"><img src="/images/lake.jpg" alt="" width="180" height="120"/><i/></div><span className="craft-sun"/></>:
+    kind==='photo'?<><div className="craft-polaroid"><img src="/images/lake.jpg" alt="" loading="lazy" decoding="async" width="180" height="120"/><i/></div><span className="craft-sun"/></>:
     kind==='design'?<><div className="craft-tile">u.</div><div className="craft-flower"><Mark/></div><span className="craft-swatch"/></>:
     <><div className="craft-film"><span>▶</span><div><i/><i/><i/><i/></div></div><div className="craft-sound"><i/><i/><i/><i/><i/></div></>}
   </div>;

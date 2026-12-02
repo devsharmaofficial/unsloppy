@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {useReducedMotion} from 'motion/react';
 import {ArrowDown,ArrowUpRight,Pause,Play} from 'lucide-react';
@@ -40,9 +41,9 @@ export default function CinemaHero(){
           <span className="cinema-eyebrow"><span/> A CREATIVE PERSON FOR THE LITTLE THINGS</span>
           <h1>Made human.<br/><em>Made yours.</em></h1>
           <p>A post, a photo, a logo, a video. Find someone with the taste to make it feel like you.</p>
-          <div className="cinema-actions"><a href="/start" className="button cream large">Start a little thing <ArrowUpRight size={19}/></a><a href="/explore" className="cinema-secondary">Meet the creatives <ArrowUpRight size={17}/></a></div>
+          <div className="cinema-actions"><Link href="/start" className="button cream large">Start a little thing <ArrowUpRight size={19} aria-hidden="true"/></Link><Link href="/explore" className="cinema-secondary">Meet the creatives <ArrowUpRight size={17} aria-hidden="true"/></Link></div>
         </div>
-        <div className="cinema-bottom"><a href="#your-things" className="cinema-scroll-link"><ArrowDown size={19}/><span>EXPLORE THE POSSIBILITIES</span></a><span className="cinema-film-label">UNSLOPPY · MADE WITH CARE</span><button className="cinema-pause" onClick={toggleVideo} aria-label={playing?'Pause background video':'Play background video'} disabled={!!reduce||failed}>{playing?<Pause size={16}/>:<Play size={16}/>}</button></div>
+        <div className="cinema-bottom"><a href="#your-things" className="cinema-scroll-link"><ArrowDown size={19} aria-hidden="true"/><span>EXPLORE THE POSSIBILITIES</span></a><span className="cinema-film-label">UNSLOPPY · MADE WITH CARE</span><button type="button" className="cinema-pause" onClick={toggleVideo} aria-label={playing?'Pause background video':'Play background video'} disabled={!!reduce||failed}>{playing?<Pause size={16} aria-hidden="true"/>:<Play size={16} aria-hidden="true"/>}</button></div>
       </div>
     </div>
   </section>;

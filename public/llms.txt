@@ -1,0 +1,35 @@
+# Unsloppy
+
+> A marketplace preview for small creative tasks with a human touch — connecting people who have a rough draft, photo, design idea, or short video clip with human writers, photo editors, visual designers, and video editors.
+
+Unsloppy currently runs as an interactive product preview: visitors can explore sample creator profiles, build a guided creative brief, attach reference files locally in their browser, and export briefs. Real hiring, messaging, and payments are not yet live.
+
+## Core Pages
+
+- [Home](https://unsloppy.vercel.app/): Overview of creative categories, sample creators, and the three-step brief process.
+- [Find your person](https://unsloppy.vercel.app/explore): Search and filter sample creative profiles by category, style, and illustrative budget.
+- [How it works](https://unsloppy.vercel.app/how-it-works): Step-by-step walkthrough from rough notes to a finished brief and personal creative work.
+- [Start a little thing](https://unsloppy.vercel.app/start): Guided five-step brief builder for Words, Photos, Design, and Video tasks.
+- [For creators](https://unsloppy.vercel.app/join): Creator onboarding preview to draft and export a creator profile.
+- [Help & our promise](https://unsloppy.vercel.app/help): Frequently asked questions about the product preview, local privacy, and our human-work standard.
+
+## Creative Categories
+
+- [Words](https://unsloppy.vercel.app/explore?category=writing): Posts, bios, and editing that keep your natural voice.
+- [Photos](https://unsloppy.vercel.app/explore?category=photo): Thoughtful color grading and natural photo edits.
+- [Design](https://unsloppy.vercel.app/explore?category=design): Icons, story layouts, and small visual identities.
+- [Video](https://unsloppy.vercel.app/explore?category=video): Short video cuts, motion polish, and sound.
+
+## Sample Creator Profiles
+
+- [Maya R. — Writer & good listener](https://unsloppy.vercel.app/creators/maya): Conversational, warm writing up to 300 words ($18 USD, 2-day turnaround, illustrative).
+- [Leo K. — Photo editor](https://unsloppy.vercel.app/creators/leo): Natural, film-like photo color grading and retouching ($22 USD, 2-day turnaround, illustrative).
+- [Ines C. — Visual designer](https://unsloppy.vercel.app/creators/ines): Playful, bold story layouts and icon refinements ($35 USD, 3-day turnaround, illustrative).
+- [Sam T. — Video & motion editor](https://unsloppy.vercel.app/creators/sam): Cinematic, minimal short clip edits up to 30 seconds ($30 USD, 3-day turnaround, illustrative).
+- [Jules A. — Writer & editor](https://unsloppy.vercel.app/creators/jules): Direct, witty writing up to 400 words ($24 USD, 2-day turnaround, illustrative).
+- [Noor S. — Brand & type designer](https://unsloppy.vercel.app/creators/noor): Editorial, minimal graphic and logo refinements ($40 USD, 3-day turnaround, illustrative).
+
+## Legal & Policies
+
+- [Privacy Policy](https://unsloppy.vercel.app/privacy): How Unsloppy handles account, Google OAuth, and workspace data.
+- [Terms of Service](https://unsloppy.vercel.app/terms): Terms governing the use of Unsloppy.
