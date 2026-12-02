@@ -7,6 +7,7 @@ import {RollingCounter} from './rolling-counter';
 import {categories,creators,findCreator,emptyBrief,estimate,type Brief,type Category} from '@/lib/marketplace';
 import {saveFile,removeFile} from '@/lib/files';
 import {useStore} from './store';
+import {useAuth} from './auth-context';
 import {Avatar,CategoryIcon,Mark} from './ui-kit';
 import {CraftIllustration,BriefCompanion} from './craft-illustration';
 const steps=['Your thing','The details','The feeling','Your person','A quick look'];
