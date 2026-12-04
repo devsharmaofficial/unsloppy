@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from './native-link';
 import {useEffect,useRef,useState} from 'react';
 import {useReducedMotion} from 'motion/react';
 import {ArrowDown,ArrowUpRight,Pause,Play} from 'lucide-react';
@@ -33,7 +33,7 @@ export default function CinemaHero(){
     <div className="cinema-stage">
       <div className="cinema-underlay" aria-hidden="true"/>
       <div className="cinema-frame">
-        <video ref={video} className="cinema-film" muted loop playsInline preload="metadata" poster="/video/companion-hype-poster.jpg" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}>
+        <video ref={video} className="cinema-film" autoPlay muted loop playsInline preload="auto" poster="/video/companion-hype-poster.jpg" aria-hidden="true" onCanPlay={()=>{if(!paused&&!reduce&&!document.hidden)void video.current?.play().catch(()=>setPlaying(false));}} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setFailed(true)}>
           <source src="/video/companion-hype-1080p.mp4" type="video/mp4"/>
         </video>
         <div className="cinema-shade"/>

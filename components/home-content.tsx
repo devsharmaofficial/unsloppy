@@ -3,8 +3,6 @@ import Link from './native-link';
 import {motion,useReducedMotion} from 'motion/react';
 import {MousePointer2,Smile,MessageCircle,HandHeart,Plus} from 'lucide-react';
 import CinemaHero from './cinema-hero';
-import CompanionFilm from './companion-film';
-import '@/app/companion-film.css';
 import {CategoryIcon,CreatorCard,Mark} from './ui-kit';
 import {categories,creators} from '@/lib/marketplace';
 
@@ -31,7 +29,6 @@ export default function HomeContent(){
   const reduce=useReducedMotion();
   return <main id="main" className="cinema-home">
     <CinemaHero/>
-    <CompanionFilm/>
     <section id="your-things" className="section task-section">
       <div className="container">
         <div className="section-heading">
