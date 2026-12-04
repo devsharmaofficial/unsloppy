@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Message = { id: string; body: string; createdAt: number };
 type OrderMatch = { id: string; title: string; description: string };
@@ -18,12 +18,13 @@ export default function BriefConversation({
   const [loading, setLoading] = useState(true);
   const [connected, setConnected] = useState(false);
   const [error, setError] = useState('');
+  const loadedRef = useRef(false);
 
   useEffect(() => {
     let active = true;
 
     async function loadConversation() {
-      if (!messages.length) setLoading(true);
+      if (!loadedRef.current) setLoading(true);
       setError('');
       try {
         let orderId = id;
@@ -49,6 +50,7 @@ export default function BriefConversation({
         if (active) {
           setConnected(true);
           setMessages(Array.from(new Map((result.messages ?? []).map(message => [message.id, message])).values()));
+          loadedRef.current = true;
         }
       } catch (cause) {
         if (active) setError(cause instanceof Error ? cause.message : 'Could not load this conversation.');
