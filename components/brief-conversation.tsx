@@ -1,4 +1,85 @@
 'use client';
-import {useEffect,useState} from 'react';
-type Message={id:string;body:string;createdAt:number};
-export default function BriefConversation({id}:{id:string}){const[messages,setMessages]=useState<Message[]>([]);const[loading,setLoading]=useState(true);const[live,setLive]=useState(false);useEffect(()=>{let active=true;void fetch(`/api/orders/${id}/messages`).then(async r=>{if(!active)return;if(!r.ok){setLive(false);return;}const b=await r.json() as {messages?:Message[]};setLive(true);setMessages(b.messages??[]);}).catch(()=>setLive(false)).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[id]);return <section className="content-panel brief-conversation" aria-labelledby="brief-conversation-title"><div className="panel-heading"><div><span className="eyebrow">LIVE TASK</span><h2 id="brief-conversation-title">Conversation</h2></div><span className="conversation-state">{live?'Connected':'Private brief'}</span></div>{loading?<p className="muted">Loading conversation…</p>:!live?<p className="muted">This private brief is not connected to a live task yet. Messages will appear here after a creator accepts it.</p>:messages.length===0?<p className="muted">No messages yet. Your creator’s updates will appear here.</p>:<div className="conversation-list">{messages.map(m=><article className="conversation-message" key={m.id}><p>{m.body}</p><time dateTime={new Date(m.createdAt).toISOString()}>{new Date(m.createdAt).toLocaleString()}</time></article>)}</div>}</section>}
+
+import { useEffect, useState } from 'react';
+
+type Message = { id: string; body: string; createdAt: number };
+type OrderMatch = { id: string; title: string; description: string };
+
+export default function BriefConversation({
+  id,
+  title,
+  description,
+}: {
+  id?: string;
+  title: string;
+  description: string;
+}) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [connected, setConnected] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadConversation() {
+      setLoading(true);
+      setError('');
+      try {
+        let orderId = id;
+
+        // Older briefs may not have saved their live task ID locally. Find the
+        // matching task in the signed-in customer's own orders as a fallback.
+        if (!orderId) {
+          const ordersResponse = await fetch('/api/orders');
+          if (!ordersResponse.ok) throw new Error('Could not load your tasks. Please sign in again and retry.');
+          const result = await ordersResponse.json() as { orders?: OrderMatch[] };
+          const match = result.orders?.find(order => order.title === title && order.description === description);
+          orderId = match?.id;
+        }
+
+        if (!orderId) {
+          if (active) setConnected(false);
+          return;
+        }
+
+        const response = await fetch(`/api/orders/${orderId}/messages`);
+        if (!response.ok) throw new Error('Could not load this conversation. Please try again.');
+        const result = await response.json() as { messages?: Message[] };
+        if (active) {
+          setConnected(true);
+          setMessages(result.messages ?? []);
+        }
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : 'Could not load this conversation.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadConversation();
+    return () => { active = false; };
+  }, [id, title, description]);
+
+  return (
+    <section className="content-panel brief-conversation" aria-labelledby="brief-conversation-title">
+      <div className="panel-heading">
+        <div>
+          <span className="eyebrow">TASK MESSAGES</span>
+          <h2 id="brief-conversation-title">Conversation</h2>
+        </div>
+        <span className="conversation-state">{connected ? 'Live task' : 'Brief'}</span>
+      </div>
+      {loading ? <p className="muted">Loading messages…</p>
+        : error ? <p className="field-error" role="alert">{error}</p>
+        : !connected ? <p className="muted">No live task is linked to this brief yet. Messages will show here when the task is connected.</p>
+        : messages.length === 0 ? <p className="muted">No messages yet. Creator updates will appear here.</p>
+        : <div className="conversation-list">{messages.map(message => (
+          <article className="conversation-message" key={message.id}>
+            <p>{message.body}</p>
+            <time dateTime={new Date(message.createdAt).toISOString()}>{new Date(message.createdAt).toLocaleString()}</time>
+          </article>
+        ))}</div>}
+    </section>
+  );
+}
