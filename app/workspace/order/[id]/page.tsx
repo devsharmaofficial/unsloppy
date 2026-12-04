@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import Link from '@/components/native-link';
-type Order={id:string;title:string;description:string;category:string;vibe:string;budgetCents:number;status:string;version:number};
+type Order={id:string;title:string;description:string;category:string;vibe:string;budgetCents:number;status:string;version:number;creatorId?:string|null};
 type Item={id:string;note:string;status?:string;createdAt:number};
 type Message={id:string;body:string;createdAt:number};
 type Payment={id:string;status:'pending'|'paid'|'failed'|'refunded';providerPaymentId?:string|null};

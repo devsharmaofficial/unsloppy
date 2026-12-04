@@ -22,6 +22,7 @@ export async function POST(request:Request){
   const body=await request.json() as {orderId?:string};if(!body.orderId)return Response.json({error:'Order id is required.'},{status:400});
   const db=getDb();const order=await db.select().from(orders).where(eq(orders.id,body.orderId)).get();
   if(!order)return Response.json({error:'Task not found.'},{status:404});
+  if(order.customerId===member.id)return Response.json({error:'You cannot accept your own task.'},{status:403});
   if(order.status!=='requested'||order.creatorId)return Response.json({error:'This task has already been claimed.'},{status:409});
   if(order.budgetCents>0){
     let paid;

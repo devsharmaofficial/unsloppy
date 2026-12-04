@@ -55,6 +55,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (protectedRoute) window.location.replace(`/sign-in?next=${encodeURIComponent(pathname)}`);
   }, [loading, member, pathname]);
 
+  useEffect(() => {
+    if (loading || !member) return;
+    const creatorRoute = pathname === '/creator' || pathname.startsWith('/creator/');
+    const customerRoute = pathname === '/workspace' || pathname.startsWith('/workspace/');
+    if (member.role === 'creator' && customerRoute) window.location.replace('/creator');
+    if (member.role === 'customer' && creatorRoute) window.location.replace('/workspace');
+  }, [loading, member, pathname]);
+
   async function logout() {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
