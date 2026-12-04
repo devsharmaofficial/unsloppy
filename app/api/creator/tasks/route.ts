@@ -8,7 +8,8 @@ export async function GET(request:Request){
     const member=await getCurrentMember(request);if(!member)return Response.json({error:'Sign in required.'},{status:401});
     if(member.role!=='creator')return Response.json({error:'Creator access required.'},{status:403});
     const db=getDb();const tasks=await db.select().from(orders).where(or(and(eq(orders.status,'requested'),isNull(orders.creatorId)),eq(orders.creatorId,member.id))).all();
-    return Response.json({tasks});
+    const paymentsReady=Boolean(process.env.STRIPE_SECRET_KEY&&process.env.PAYMENT_WEBHOOK_SECRET);
+    return Response.json({tasks:paymentsReady?tasks:tasks.filter(task=>task.budgetCents===0)});
   } catch (error) {
     console.error('creator tasks', error);
     return Response.json({error:'Creator tasks are temporarily unavailable.'},{status:503});
