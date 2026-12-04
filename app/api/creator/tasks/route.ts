@@ -22,7 +22,9 @@ export async function POST(request:Request){
   const db=getDb();const order=await db.select().from(orders).where(eq(orders.id,body.orderId)).get();
   if(!order)return Response.json({error:'Task not found.'},{status:404});
   if(order.status!=='requested'||order.creatorId)return Response.json({error:'This task has already been claimed.'},{status:409});
-  const paid=await db.select({id:payments.id}).from(payments).where(and(eq(payments.orderId,order.id),eq(payments.status,'paid'))).get();
+  let paid;
+  try { paid=await db.select({id:payments.id}).from(payments).where(and(eq(payments.orderId,order.id),eq(payments.status,'paid'))).get(); }
+  catch (error) { console.error('creator payment check', error); return Response.json({error:'Payment verification is temporarily unavailable. Please try again later.'},{status:503}); }
   if(!paid)return Response.json({error:'This request is waiting for payment confirmation.'},{status:409});
   const updated=await db.update(orders).set({creatorId:member.id,status:'accepted',updatedAt:Date.now(),version:order.version+1}).where(and(eq(orders.id,body.orderId),eq(orders.status,'requested'),isNull(orders.creatorId))).returning().get();
   if(!updated)return Response.json({error:'This task was claimed by another creator.'},{status:409});return Response.json({order:updated});
