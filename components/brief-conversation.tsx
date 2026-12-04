@@ -58,7 +58,8 @@ export default function BriefConversation({
     }
 
     void loadConversation();
-    return () => { active = false; };
+    const timer = window.setInterval(() => { void loadConversation(); }, 1000);
+    return () => { active = false; window.clearInterval(timer); };
   }, [id, title, description]);
 
   return (
@@ -77,7 +78,7 @@ export default function BriefConversation({
         : <div className="conversation-list">{messages.map(message => (
           <article className="conversation-message" key={message.id}>
             <p>{message.body}</p>
-            <time dateTime={new Date(message.createdAt).toISOString()}>{new Date(message.createdAt).toLocaleString()}</time>
+            <time dateTime={new Date(message.createdAt).toISOString()}>{new Date(message.createdAt).toLocaleString()} · Read</time>
           </article>
         ))}</div>}
     </section>
