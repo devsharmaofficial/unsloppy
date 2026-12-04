@@ -23,7 +23,7 @@ export default function BriefConversation({
     let active = true;
 
     async function loadConversation() {
-      setLoading(true);
+      if (!messages.length) setLoading(true);
       setError('');
       try {
         let orderId = id;
@@ -48,7 +48,7 @@ export default function BriefConversation({
         const result = await response.json() as { messages?: Message[] };
         if (active) {
           setConnected(true);
-          setMessages(result.messages ?? []);
+          setMessages(Array.from(new Map((result.messages ?? []).map(message => [message.id, message])).values()));
         }
       } catch (cause) {
         if (active) setError(cause instanceof Error ? cause.message : 'Could not load this conversation.');
