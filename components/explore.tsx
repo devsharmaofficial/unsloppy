@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from './native-link';
 import {useState,useDeferredValue} from 'react';
 import {useSearchParams,useRouter} from 'next/navigation';
 import {Search,SlidersHorizontal,X} from 'lucide-react';
