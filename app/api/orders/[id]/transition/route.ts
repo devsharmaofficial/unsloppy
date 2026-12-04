@@ -4,6 +4,8 @@ import {orders} from '../../../../../db/schema';
 import {getCurrentMember} from '../../../../../lib/auth-server';
 
 const transitions:Record<string,string[]>={
+  draft:['requested','cancelled'],
+  cancelled:['requested'],
   requested:['accepted','cancelled'],accepted:['delivered','cancelled'],delivered:['revision_requested','completed'],revision_requested:['delivered','cancelled'],
 };
 

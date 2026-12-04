@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   const body = await request.json() as { title?: string; description?: string; category?: "writing" | "photo" | "design" | "video"; vibe?: string; budgetCents?: number; currency?: string };
   if (!body.title?.trim() || !body.description?.trim() || !body.category || !Number.isInteger(body.budgetCents) || (body.budgetCents ?? 0) < 0) return Response.json({ error: "Title, description, category, and a valid budget are required." }, { status: 400 });
   const now = Date.now();
-  const order = { id: crypto.randomUUID(), customerId: member.id, title: body.title.trim(), description: body.description.trim(), category: body.category, vibe: body.vibe?.trim() || "open", budgetCents: body.budgetCents!, currency: body.currency || "USD", status: "requested" as const, version: 1, createdAt: now, updatedAt: now };
+  const order = { id: crypto.randomUUID(), customerId: member.id, title: body.title.trim(), description: body.description.trim(), category: body.category, vibe: body.vibe?.trim() || "open", budgetCents: body.budgetCents!, currency: body.currency || "USD", status: "draft" as const, version: 1, createdAt: now, updatedAt: now };
   await getDb().insert(orders).values(order);
   return Response.json({ order }, { status: 201 });
 }

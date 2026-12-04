@@ -1,4 +1,4 @@
-import {and,eq,isNull,or} from 'drizzle-orm';
+import {and,eq,isNull,or,inArray} from 'drizzle-orm';
 import {getDb} from '../../../../db';
 import {orders,payments} from '../../../../db/schema';
 import {getCurrentMember} from '../../../../lib/auth-server';
@@ -7,7 +7,11 @@ export async function GET(request:Request){
   const member=await getCurrentMember(request);if(!member)return Response.json({error:'Sign in required.'},{status:401});
   if(member.role!=='creator')return Response.json({error:'Creator access required.'},{status:403});
   const db=getDb();const tasks=await db.select().from(orders).where(or(and(eq(orders.status,'requested'),isNull(orders.creatorId)),eq(orders.creatorId,member.id))).all();
-  return Response.json({tasks});
+  const openIds=tasks.filter(task=>!task.creatorId).map(task=>task.id);
+  const paidRows=openIds.length?await db.select({orderId:payments.orderId}).from(payments).where(and(inArray(payments.orderId,openIds),eq(payments.status,'paid'))).all() : [];
+  const paidIds=new Set(paidRows.map(row=>row.orderId));
+  const visible=tasks.filter(task=>task.creatorId||paidIds.has(task.id));
+  return Response.json({tasks:visible});
 }
 
 export async function POST(request:Request){
