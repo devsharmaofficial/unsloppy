@@ -4,7 +4,7 @@ import {motion,useReducedMotion} from 'motion/react';
 import {MousePointer2,Smile,MessageCircle,HandHeart,Plus} from 'lucide-react';
 import CinemaHero from './cinema-hero';
 import {CategoryIcon,CreatorCard,Mark} from './ui-kit';
-import {categories,creators} from '@/lib/marketplace';
+import {categories} from '@/lib/marketplace';
 
 const homeFaqs=[
   {
@@ -75,8 +75,8 @@ export default function HomeContent(){
             <Link className="text-link" href="/explore">Meet the creatives</Link>
           </div>
         </div>
-        <p className="sample-note">A look at the experience: these are sample creator profiles and prices.</p>
-        <div className="creator-grid home-creators">{creators.slice(0,3).map(c=><CreatorCard key={c.id} creator={c}/>)}</div>
+        <p className="sample-note">Creator profiles will appear here when real creators publish them.</p>
+
       </div>
     </section>
 
