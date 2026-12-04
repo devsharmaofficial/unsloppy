@@ -1,4 +1,4 @@
-CREATE TABLE `revisions` (
+CREATE TABLE IF NOT EXISTS `revisions` (
 	`id` text PRIMARY KEY NOT NULL,
 	`order_id` text NOT NULL,
 	`delivery_id` text,
@@ -12,4 +12,4 @@ CREATE TABLE `revisions` (
 	FOREIGN KEY (`requested_by`) REFERENCES `members`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
-CREATE INDEX `revisions_order` ON `revisions` (`order_id`,`created_at`);
+CREATE INDEX IF NOT EXISTS `revisions_order` ON `revisions` (`order_id`,`created_at`);
