@@ -63,7 +63,8 @@ export default function BriefConversation({
   }, [id, title, description]);
 
   return (
-    <section className="content-panel brief-conversation" aria-labelledby="brief-conversation-title">
+    <details className="content-panel brief-conversation" open>
+      <summary style={{cursor:'pointer',listStyle:'none'}}>
       <div className="panel-heading">
         <div>
           <span className="eyebrow">TASK MESSAGES</span>
@@ -71,6 +72,7 @@ export default function BriefConversation({
         </div>
         <span className="conversation-state">{connected ? 'Live task' : 'Brief'}</span>
       </div>
+      </summary>
       {loading ? <p className="muted">Loading messages…</p>
         : error ? <p className="field-error" role="alert">{error}</p>
         : !connected ? <p className="muted">No live task is linked to this brief yet. Messages will show here when the task is connected.</p>
@@ -81,6 +83,6 @@ export default function BriefConversation({
             <time dateTime={new Date(message.createdAt).toISOString()}>{new Date(message.createdAt).toLocaleString()} · Read</time>
           </article>
         ))}</div>}
-    </section>
+    </details>
   );
 }
