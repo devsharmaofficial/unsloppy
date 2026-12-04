@@ -58,8 +58,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (loading || !member) return;
     const creatorRoute = pathname === '/creator' || pathname.startsWith('/creator/');
-    const customerRoute = pathname === '/workspace' || pathname.startsWith('/workspace/');
-    if (member.role === 'creator' && customerRoute) window.location.replace('/creator');
     if (member.role === 'customer' && creatorRoute) window.location.replace('/workspace');
   }, [loading, member, pathname]);
 
