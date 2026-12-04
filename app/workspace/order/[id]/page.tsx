@@ -10,7 +10,25 @@ async function readJson<T>(response:Response):Promise<T>{const text=await respon
 export default function CustomerOrder({params}:{params:Promise<{id:string}>}){
  const[id,setId]=useState('');const[order,setOrder]=useState<Order|null>(null);const[deliveries,setDeliveries]=useState<Item[]>([]);const[revisions,setRevisions]=useState<Item[]>([]);const[messages,setMessages]=useState<Message[]>([]);const[payments,setPayments]=useState<Payment[]>([]);const[rating,setRating]=useState<Rating|null>(null);const[ratingScore,setRatingScore]=useState(0);const[ratingNote,setRatingNote]=useState('');const[error,setError]=useState('');const[status,setStatus]=useState('');const[note,setNote]=useState('');const[paymentBusy,setPaymentBusy]=useState(false);const[actionBusy,setActionBusy]=useState(false);const[loading,setLoading]=useState(true);const[paymentKey]=useState(()=>crypto.randomUUID());
  useEffect(()=>{void params.then(p=>setId(p.id));},[params]);
- useEffect(()=>{if(!id)return;void(async()=>{try{const [o,d,r,m,p,rt]=await Promise.all([fetch(`/api/orders/${id}`),fetch(`/api/orders/${id}/deliveries`),fetch(`/api/orders/${id}/revisions`),fetch(`/api/orders/${id}/messages`),fetch(`/api/orders/${id}/payment`),fetch(`/api/orders/${id}/rating`)]);const ob=await readJson<{error?:string;order?:Order}>(o);if(!o.ok)throw Error(ob.error||'Could not load request.');setOrder(ob.order??null);setDeliveries((await readJson<{deliveries?:Item[]}>(d)).deliveries??[]);setRevisions((await readJson<{revisions?:Item[]}>(r)).revisions??[]);setMessages((await readJson<{messages?:Message[]}>(m)).messages??[]);const pb=await readJson<{payments?:Payment[];error?:string}>(p);if(!p.ok)throw Error(pb.error||'Payment status is temporarily unavailable.');setPayments(pb.payments??[]);setRating((await readJson<{rating?:Rating|null}>(rt)).rating??null);}catch(e){setError(e instanceof Error?e.message:'Could not load request.');}finally{setLoading(false);}})();},[id]);
+ useEffect(()=>{if(!id)return;void(async()=>{try{let taskId=id;let response=await fetch(`/api/orders/${taskId}`);let result=await readJson<{error?:string;order?:Order}>(response);
+   if(!response.ok){
+     try{
+       const raw=localStorage.getItem('unsloppy:v1');
+       const local=raw ? JSON.parse(raw) as {projects?:Array<{id:string;title:string;description:string}>} : null;
+       const brief=local?.projects?.find(project=>project.id===id);
+       if(brief){
+         const list=await fetch('/api/orders');
+         const ordersResult=await readJson<{orders?:Order[]}>(list);
+         const match=ordersResult.orders?.find(order=>order.title===brief.title&&order.description===brief.description);
+         if(match){taskId=match.id;setId(taskId);response=await fetch(`/api/orders/${taskId}`);result=await readJson<{error?:string;order?:Order}>(response);}
+       }
+     }catch{}
+   }
+   if(!response.ok)throw Error(result.error||'Could not load request.');
+   const [d,r,m,p,rt]=await Promise.all([fetch(`/api/orders/${taskId}/deliveries`),fetch(`/api/orders/${taskId}/revisions`),fetch(`/api/orders/${taskId}/messages`),fetch(`/api/orders/${taskId}/payment`),fetch(`/api/orders/${taskId}/rating`)]);
+   setOrder(result.order??null);setDeliveries((await readJson<{deliveries?:Item[]}>(d)).deliveries??[]);setRevisions((await readJson<{revisions?:Item[]}>(r)).revisions??[]);setMessages((await readJson<{messages?:Message[]}>(m)).messages??[]);
+   const pb=await readJson<{payments?:Payment[];error?:string}>(p);if(!p.ok)throw Error(pb.error||'Payment status is temporarily unavailable.');setPayments(pb.payments??[]);setRating((await readJson<{rating?:Rating|null}>(rt)).rating??null);
+ }catch(e){setError(e instanceof Error?e.message:'Could not load request.');}finally{setLoading(false);}})();},[id]);
  async function startPayment(){setPaymentBusy(true);setError('');try{const r=await fetch(`/api/orders/${id}/payment`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idempotencyKey:paymentKey})});const b=await readJson<{error?:string;checkoutUrl?:string;payment?:Payment}>(r);if(!r.ok||!b.checkoutUrl)throw Error(b.error||'Could not start payment.');window.location.assign(b.checkoutUrl);}catch(e){setError(e instanceof Error?e.message:'Could not start payment.');setPaymentBusy(false);}}
  async function sendMessage(){const text=note.trim();if(!text)return;setActionBusy(true);setError('');try{const r=await fetch(`/api/orders/${id}/messages`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({body:text})});const b=await readJson<{error?:string;message?:Message}>(r);if(!r.ok||!b.message)throw Error(b.error||'Could not send message.');setMessages(v=>[...v,b.message!]);setNote('');setStatus('Message sent.');}catch(e){setError(e instanceof Error?e.message:'Could not send message.');}finally{setActionBusy(false);}}
  async function cancelRequest(){if(!window.confirm('Cancel this request?'))return;setActionBusy(true);try{const r=await fetch(`/api/orders/${id}/cancel`,{method:'POST'});const b=await readJson<{error?:string;order?:Order}>(r);if(!r.ok||!b.order)throw Error(b.error||'Could not cancel request.');setOrder(b.order);setStatus('Request cancelled.');}catch(e){setError(e instanceof Error?e.message:'Could not cancel request.');}finally{setActionBusy(false);}}
