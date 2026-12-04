@@ -4,14 +4,18 @@ import {orders,payments} from '../../../../db/schema';
 import {getCurrentMember} from '../../../../lib/auth-server';
 
 export async function GET(request:Request){
-  const member=await getCurrentMember(request);if(!member)return Response.json({error:'Sign in required.'},{status:401});
-  if(member.role!=='creator')return Response.json({error:'Creator access required.'},{status:403});
-  const db=getDb();const tasks=await db.select().from(orders).where(or(and(eq(orders.status,'requested'),isNull(orders.creatorId)),eq(orders.creatorId,member.id))).all();
-  const openIds=tasks.filter(task=>!task.creatorId).map(task=>task.id);
-  const paidRows=openIds.length?await db.select({orderId:payments.orderId}).from(payments).where(and(inArray(payments.orderId,openIds),eq(payments.status,'paid'))).all() : [];
-  const paidIds=new Set(paidRows.map(row=>row.orderId));
-  const visible=tasks.filter(task=>task.creatorId||paidIds.has(task.id));
-  return Response.json({tasks:visible});
+  try {
+    const member=await getCurrentMember(request);if(!member)return Response.json({error:'Sign in required.'},{status:401});
+    if(member.role!=='creator')return Response.json({error:'Creator access required.'},{status:403});
+    const db=getDb();const tasks=await db.select().from(orders).where(or(and(eq(orders.status,'requested'),isNull(orders.creatorId)),eq(orders.creatorId,member.id))).all();
+    const openIds=tasks.filter(task=>!task.creatorId).map(task=>task.id);
+    const paidRows=openIds.length?await db.select({orderId:payments.orderId}).from(payments).where(and(inArray(payments.orderId,openIds),eq(payments.status,'paid'))).all() : [];
+    const paidIds=new Set(paidRows.map(row=>row.orderId));
+    return Response.json({tasks:tasks.filter(task=>task.creatorId||paidIds.has(task.id))});
+  } catch (error) {
+    console.error('creator tasks', error);
+    return Response.json({error:'Creator tasks are temporarily unavailable.'},{status:503});
+  }
 }
 
 export async function POST(request:Request){
