@@ -3,11 +3,13 @@ import { useState, useEffect } from 'react';
 import Link from '@/components/native-link';
 import { Check, PenLine, Heart, ChevronLeft } from 'lucide-react';
 import { useStore } from '@/components/store';
+import { useAuth } from '@/components/auth-context';
 import { Mark, CategoryIcon } from '@/components/ui-kit';
 import { categories, downloadText } from '@/lib/marketplace';
 
 export default function JoinContent() {
   const { data, ready, saveCreator } = useStore();
+  const { member, loading: authLoading } = useAuth();
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
@@ -58,7 +60,30 @@ export default function JoinContent() {
 
   return (
     <main id="main" className="join-page">
-      {!started ? (
+      {authLoading ? (
+        <div className="container creator-form-layout"><p className="page-loading">Checking your account…</p></div>
+      ) : !member ? (
+        <section className="container join-hero">
+          <div>
+            <span className="eyebrow">CREATOR PROFILES REQUIRE AN ACCOUNT</span>
+            <h1>Keep your<br/><em>work yours.</em></h1>
+            <p>Create a free creator account first. Then your profile can be saved securely and reviewed from your creator desk.</p>
+            <div className="button-row" style={{justifyContent:'flex-start'}}>
+              <Link href="/sign-up" className="button primary large">Create an account</Link>
+              <Link href="/sign-in?next=%2Fjoin" className="button outline large">Sign in</Link>
+            </div>
+          </div>
+        </section>
+      ) : member.role !== 'creator' ? (
+        <section className="container join-hero">
+          <div>
+            <span className="eyebrow">USE A CREATOR ACCOUNT</span>
+            <h1>Your creator<br/><em>profile starts here.</em></h1>
+            <p>You’re signed in as a customer. Sign out, then create a separate account and choose “I make things for people.”</p>
+            <Link href="/workspace" className="button outline large">Back to my space</Link>
+          </div>
+        </section>
+      ) : !started ? (
         <>
           <section className="container join-hero">
             <div>
