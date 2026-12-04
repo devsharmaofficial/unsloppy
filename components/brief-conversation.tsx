@@ -70,7 +70,7 @@ export default function BriefConversation({
           <span className="eyebrow">TASK MESSAGES</span>
           <h2 id="brief-conversation-title">Conversation</h2>
         </div>
-        <span className="conversation-state">{connected ? 'Live task' : 'Brief'}</span>
+        <span className="conversation-state">{connected ? 'Live · Open chat' : 'Open chat'}</span>
       </div>
       </summary>
       {loading ? <p className="muted">Loading messages…</p>
