@@ -57,7 +57,7 @@ export default function JoinContent() {
       return;
     }
     if (step === 1 && form.bio.trim().length < 30) {
-      setError('Tell us a little more about your approach (at least 30 characters).');
+      setError('Your approach needs at least 30 characters. Add more detail in the first text box.');
       return;
     }
     if (step === 1 && !form.style.trim()) {
@@ -293,11 +293,16 @@ export default function JoinContent() {
                   </>
                 ) : step === 1 ? (
                   <>
-                    <label>
+                    <label htmlFor="creator-bio">
                       A little about your approach
+                      <span className="field-helper">
+                        {form.bio.trim().length}/30 characters minimum
+                      </span>
                       <textarea
+                        id="creator-bio"
                         rows={4}
                         value={form.bio}
+                        aria-invalid={Boolean(error && form.bio.trim().length < 30)}
                         onChange={(e) => setForm({ ...form, bio: e.target.value })}
                         maxLength={500}
                         placeholder="What do you enjoy making? What makes your work yours?"
@@ -315,9 +320,11 @@ export default function JoinContent() {
                         placeholder="https://"
                       />
                     </label>
-                    <label>
+                    <label htmlFor="creator-style">
                       Your style, in a few words
+                      <span className="field-helper">A short description of your style</span>
                       <input
+                        id="creator-style"
                         maxLength={70}
                         value={form.style}
                         onChange={(e) => setForm({ ...form, style: e.target.value })}
