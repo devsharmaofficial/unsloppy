@@ -8,9 +8,7 @@ export async function GET(request:Request){
     const member=await getCurrentMember(request);if(!member)return Response.json({error:'Sign in required.'},{status:401});
     if(member.role!=='creator')return Response.json({error:'Creator access required.'},{status:403});
     const db=getDb();const tasks=await db.select().from(orders).where(or(and(eq(orders.status,'requested'),isNull(orders.creatorId)),eq(orders.creatorId,member.id))).all();
-    const paidRows=await db.select({orderId:payments.orderId,status:payments.status}).from(payments).all();
-    const paidIds=new Set(paidRows.filter(row=>row.status==='paid').map(row=>row.orderId));
-    return Response.json({tasks:tasks.filter(task=>task.creatorId||paidIds.has(task.id))});
+    return Response.json({tasks});
   } catch (error) {
     console.error('creator tasks', error);
     return Response.json({error:'Creator tasks are temporarily unavailable.'},{status:503});
