@@ -3,11 +3,15 @@ import { Suspense, useState, useEffect } from 'react';
 import Link from '@/components/native-link';
 import { useSearchParams } from 'next/navigation';
 import { GoogleSignInButton } from '@/components/google-sign-in-button';
+import { useAuth } from '@/components/auth-context';
+import './sign-up.css';
 
 function SignUpForm() {
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'customer' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [details, setDetails] = useState(false);
+  const { member, loading: authLoading } = useAuth();
 
   const searchParams = useSearchParams();
 
@@ -18,8 +22,19 @@ function SignUpForm() {
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    if (!authLoading && member) {
+      setForm((current) => ({ ...current, name: member.name, email: member.email, role: member.role === 'creator' ? 'creator' : 'customer' }));
+    }
+  }, [authLoading, member]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (member) {
+      window.location.href = member.role === 'creator' ? '/creator' : '/workspace';
+      return;
+    }
+    if (!details) { setDetails(true); return; }
     setLoading(true);
     setError('');
     try {
@@ -39,44 +54,41 @@ function SignUpForm() {
   }
 
   return (
-    <main id="main" className="auth-page container">
-      <div className="auth-card">
-        <span className="eyebrow">MAKE IT YOURS</span>
-        <h1>
-          Start with
-          <br />
-          <em>one little thing.</em>
-        </h1>
-        <p>Create a secure account to keep your briefs and conversations in one place.</p>
+    <main id="main" className="signup-clean">
+      <header className="signup-nav"><Link href="/" aria-label="Unsloppy home" className="signup-logo">✳</Link><nav aria-label="Signup navigation"><Link href="/how-it-works">Overview</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/help">FAQ</Link></nav></header>
+      <div className="signup-layout"><div className="signup-form">
+        <h1>{details ? 'Make yourself at home.' : 'Welcome to Unsloppy'}<span>{details ? 'A few details to get started.' : 'Your creative space, made simple.'}</span></h1>
 
         <div style={{ marginTop: '1.5rem' }}>
-          <GoogleSignInButton text="Sign up with Google" />
+          <GoogleSignInButton text="Continue with Google" />
         </div>
 
         <div className="auth-divider">
-          <span>or with email</span>
+          <span>or</span>
         </div>
 
         <form onSubmit={submit} className="form-stack">
-          <label>
-            Your name
+          {details && <label>
+            <span className="sr-only">Your name</span>
             <input
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
-          </label>
+          </label>}
           <label>
-            Email
+            <span className="sr-only">Email</span>
             <input
               type="email"
               autoComplete="email"
               required
+              placeholder="Your email address"
+              readOnly={Boolean(member)}
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
           </label>
-          <label>
+          {details && <><label>
             Password
             <input
               type="password"
@@ -97,24 +109,19 @@ function SignUpForm() {
               <option value="customer">I need a creative</option>
               <option value="creator">I make things for people</option>
             </select>
-          </label>
+          </label></>}
           {error && (
             <p className="field-error" role="alert">
               {error}
             </p>
           )}
-          <button type="submit" className="button primary" disabled={loading}>
-            {loading ? 'Creating…' : 'Create account'}
+          <button type="submit" className="button primary" disabled={loading || authLoading}>
+            {loading ? 'Creating…' : member ? 'Continue to my space' : details ? 'Create account' : 'Continue with email'}
           </button>
         </form>
+        <p className="signup-legal">By signing up, you agree to the <Link href="/terms">Terms of Use</Link>, <Link href="/privacy">Privacy Notice</Link>,<br /> and <Link href="/privacy">Cookie Notice</Link></p>
 
-        <p className="auth-switch">
-          Already have an account?{' '}
-          <Link href="/sign-in" className="text-link">
-            Sign in
-          </Link>
-        </p>
-      </div>
+      </div><aside className="signup-visual" aria-label="Creative work on Unsloppy"><div className="signup-preview"><div className="signup-preview-bar">✳ unsloppy <span>Your workspace</span></div><div className="signup-preview-body"><span className="signup-preview-label">ROOM FOR YOUR IDEAS</span><h2>What are you making?</h2><div className="signup-preview-grid"><div className="signup-paper"><small>WORDS</small><p>A good idea.<br/>In your own words.</p><i/><i/><i/></div><div className="signup-photo"><img src="/images/lake.jpg" alt="A mountain lake, a photo editing example"/><span>PHOTO EDITING</span></div></div><div className="signup-preview-task"><span>✳</span><div>Your next creative task<small>Start with a rough idea.</small></div><b>↗</b></div></div></div></aside></div>
     </main>
   );
 }

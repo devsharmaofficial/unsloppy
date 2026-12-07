@@ -43,6 +43,13 @@
       "when": 1796014127270,
       "tag": "0003_ratings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796588583267,
+      "tag": "0006_creator_waitlist",
+      "breakpoints": true
     }
   ]
 }

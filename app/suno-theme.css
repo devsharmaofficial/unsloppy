@@ -1,0 +1,95 @@
+/* Adapted from DESIGN.md (getdesign.md Suno analysis). */
+@font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/inter-variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+body.suno-theme{--font-body:'Inter',Arial,sans-serif;--font-display:'Inter',Arial,sans-serif;--font-editorial:'Instrument Serif',Georgia,serif}
+.suno-theme .simple-hero{padding-block:clamp(80px,12vw,180px);background:radial-gradient(ellipse at 75% 35%,#e6446817,transparent 65%)}
+.suno-theme .simple-hero h1{font-size:clamp(52px,7vw,96px);font-weight:400;line-height:1.04}
+.suno-theme .simple-hero em{font-style:normal;font-weight:400}
+.suno-theme .simple-hero>p{max-width:520px;color:#c2c2c1;font-size:18px;margin-top:24px}
+.suno-theme .simple-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0 0 40px}
+.suno-theme .simple-steps p{color:#a3a3a3;margin-top:12px}
+@media(max-width:767px){.suno-theme .simple-steps{grid-template-columns:1fr;gap:28px}}
+body.suno-theme{--paper:#101012;--white:#252529;--ink:#f7f4ef;--muted:#a3a3a3;--line:#303032;--material-border:#303032;--red:#fd429c;--red-hover:#fd9fcb;--page-ground:#101012;--lift-shadow:none;background:#101012;color:#f7f4ef;color-scheme:dark}
+.suno-theme :is(.site-header,.mobile-nav,.site-footer,.signup-clean,.explore-page,.join-page,.brief-page,.people-section,.task-section,.process-section,.manifesto-section){background:#101012;border-color:#303032;color:#f7f4ef}
+.suno-theme :is(.creator-card,.task-card,.content-panel,.creator-form,.project-row,.faq-list,.creator-draft-card,.builder-main,.booking-card,.brief-review,.discovery-toolbar,.search-field,.empty-state,.promise-band,.promise-card,.workspace-tip,.upload-box,.review-notice,.category-option,.person-option,.auth-card,.buddy-panel){background:#19191b;border-color:#303032;color:#f7f4ef;box-shadow:none;border-radius:24px}
+.suno-theme .workspace-summary>:is(div,a){background:#252529;color:#f7f4ef;border-color:#303032}
+.suno-theme :is(h1,h2){font-family:var(--font-editorial),Georgia,serif;font-weight:300;letter-spacing:-.03em;line-height:1.08;font-variation-settings:'SOFT' 0,'WONK' 0}
+.suno-theme :is(h3,h4,.wordmark){font-family:var(--font-body),sans-serif;font-weight:500;letter-spacing:-.02em}
+.suno-theme :is(.page-intro h1,.workspace-heading h1){font-size:clamp(48px,7vw,90px)}
+.suno-theme .section-heading h2{font-size:clamp(36px,5vw,66px)}
+.suno-theme :is(.button,.google-btn,.creator-cta-primary){border-radius:999px;box-shadow:none;font-weight:500}
+.suno-theme :is(.button.primary,.button.cream,.creator-cta-primary){background:#f7f4ef;color:#101012;border:1px solid transparent}
+.suno-theme :is(.button.primary,.button.cream,.creator-cta-primary):hover{background:#e4e0da;color:#101012}
+.suno-theme :is(.button.dark,.button.outline,.google-btn,.chip){background:#252529;border:1px solid #ffffff26;color:#f7f4ef}
+.suno-theme :is(.button.dark,.button.outline,.google-btn,.chip):hover{background:#313032}
+.suno-theme :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:#1c1c1f;color:#f7f4ef;border-color:#ffffff30;box-shadow:none}
+.suno-theme :is(input,textarea)::placeholder{color:#a3a3a3}
+.suno-theme :is(.task-card p,.process-list p,.creator-identity small,.project-row p,.category-option small,.footer-link-columns a,.footer-bottom,.signup-legal,.signup-form label,.signup-form h1 span){color:#c2c2c1}
+.suno-theme :is(.footer-intro>p,.footer-link-columns h3,.signup-logo,.signup-form h1,.wordmark){color:#f7f4ef}
+.suno-theme :is(.signup-nav nav,.signup-preview,.signup-preview-task){background:#252529;color:#f7f4ef;border-color:#303032}
+.suno-theme .signup-visual{background:radial-gradient(ellipse at 20% 30%,#e6446833,transparent 65%),#19191b}
+.suno-theme :is(.footer-bottom,.category-strip,.process-list li){border-color:#303032}
+.suno-theme .footer-link-columns a{font-family:var(--font-body),sans-serif}
+.suno-theme .footer-socials a{border:1px solid #333335;border-radius:50%;width:40px;height:40px;background:transparent;color:#f7f4ef}
+.suno-theme .footer-film{background:#101012}.suno-theme .footer-film video{mix-blend-mode:normal}
+.suno-theme .cinema-shade{background:linear-gradient(90deg,#101012e8,#10101255),radial-gradient(ellipse at 70% 30%,#e6446855,transparent 65%),linear-gradient(0deg,#101012,transparent 50%)}
+.suno-theme .cinema-copy h1{font-weight:300;letter-spacing:-.03em;font-size:clamp(64px,8vw,120px);text-shadow:none}
+.suno-theme .cinema-copy h1 em{color:#f7f4ef;font-weight:300}
+.suno-theme .manifesto-section{background:radial-gradient(ellipse at 50% 100%,#e6446826,transparent 65%),#101012}
+.suno-theme .creator-chrome-scrim{background:radial-gradient(ellipse at 70% 20%,#e6446826,transparent 65%),#101012b3}
+.suno-theme .category-option.chosen,.suno-theme .person-option.chosen{background:#421e32;border-color:#fd429c}
+.suno-theme .status-ready{background:#183526;color:#02d95c}
+.suno-theme :is(a,button,input,textarea,select):focus-visible{outline-color:#fd9fcb}
+.suno-theme ::selection{background:#421e32;color:#f7f4ef}
+@media(min-width:820px){.suno-theme .section{padding-block:120px}}
+@media(prefers-reduced-motion:reduce){.suno-theme *{scroll-behavior:auto}}
+
+/* Shared polish: readable surfaces, quiet controls, and consistent content edges. */
+.suno-theme .container{width:min(1240px,calc(100% - 64px))}
+.suno-theme .section-heading{gap:32px;margin-bottom:40px}
+.suno-theme .section-heading h2{max-width:760px}
+.suno-theme .eyebrow{color:#a3a3a3;font-size:11px;letter-spacing:.14em}
+.suno-theme :is(.home-clarity,.comparison-section){background:#101012;border-color:#303032}
+.suno-theme .home-clarity-grid>div:first-child>p{color:#c2c2c1;max-width:52ch}
+.suno-theme .faq-list{padding:8px 24px;border-radius:20px}
+.suno-theme .faq-list summary{padding-block:24px;line-height:1.5;font-size:17px;color:#f7f4ef}
+.suno-theme .faq-list p{color:#c2c2c1;line-height:1.7}
+.suno-theme .comparison-rail{width:min(1240px,calc(100% - 64px));margin:auto;padding:0;overflow:visible}
+.suno-theme .comparison-track{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;animation:none;transform:none;will-change:auto}
+.suno-theme .comparison-card{width:auto;min-width:0}
+.suno-theme .image-compare{border-radius:16px;background:#252529}
+.suno-theme .image-compare-knob{width:44px;height:44px;font-size:23px;background:#f7f4ef;color:#101012;box-shadow:none}
+.suno-theme .image-compare-tag{top:12px;left:12px;font-size:11px;padding:6px 10px}
+.suno-theme .image-compare-tag-right{left:auto;right:12px}
+.suno-theme .people-section{padding-block:48px;border-block:1px solid #303032}
+.suno-theme .people-section .section-heading{margin-bottom:16px}
+.suno-theme .people-section h2{font-size:clamp(32px,4vw,48px)}
+.suno-theme .people-section .sample-note{margin:0;color:#a3a3a3}
+.suno-theme .task-card{overflow:hidden;border-radius:20px}
+.suno-theme .task-card h3{font-size:23px;line-height:1.2}
+.suno-theme .task-card-copy{padding:24px;border-color:#303032}
+.suno-theme .task-art{background:#252529}
+.suno-theme .paper-stack{color:#303124}
+.suno-theme .process-icon{background:#252529;color:#f7f4ef;border:1px solid #333335;border-radius:16px}
+.suno-theme :is(.profile-about,.workspace-nav,.builder-side){color:#f7f4ef}
+.suno-theme .profile-page .profile-about{background:#19191b}
+.suno-theme .chip.active{background:#f7f4ef;color:#101012}
+.suno-theme .signup-form .google-btn{color:#f7f4ef;border-color:#454548;background:#252529;max-width:100%}
+.suno-theme .signup-form .button.primary{background:#f7f4ef;color:#101012}
+.suno-theme .signup-form h1{font-size:clamp(30px,3vw,42px);line-height:1.16}
+.suno-theme .signup-form h1 span{font-family:var(--font-body);font-size:20px;line-height:1.5;letter-spacing:-.02em;margin-top:14px}
+.suno-theme .footer-top{gap:64px;padding-bottom:56px}
+.suno-theme .footer-intro>p{font-size:22px;line-height:1.5;max-width:340px;color:#c2c2c1}
+.suno-theme .footer-link-columns>div{gap:4px}
+.suno-theme .footer-link-columns h3{font-size:16px;margin-bottom:16px}
+.suno-theme .footer-link-columns a{min-height:40px;display:flex;align-items:center;font-size:14px}
+.suno-theme .footer-bottom{font-family:var(--font-body);font-size:12px;flex-wrap:wrap}
+@media(hover:hover){.suno-theme .footer-link-columns a:hover{color:#f7f4ef;text-decoration:underline;text-underline-offset:5px}.suno-theme .task-card:hover{box-shadow:none;transform:translateY(-2px)}}
+@media(max-width:900px){.suno-theme .comparison-track{grid-template-columns:1fr;max-width:640px;margin:auto;gap:24px}.suno-theme .footer-top{display:block}}
+@media(max-width:600px){.suno-theme :is(.container,.comparison-rail){width:calc(100% - 40px)}.suno-theme .section{padding-block:64px}.suno-theme .task-grid{grid-template-columns:1fr}.suno-theme .task-art{height:200px}.suno-theme .section-heading{gap:20px}.suno-theme .signup-nav nav{gap:12px;padding:12px;font-size:11px}.suno-theme .footer-link-columns{grid-template-columns:1fr 1fr}.suno-theme .footer-bottom>span:last-child{gap:16px}}
+body.suno-theme:has(.home-auralis-layer){background:#010103}
+.home-auralis-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.home-auralis-page{position:relative;z-index:1}
+.suno-theme .home-auralis-page .simple-hero{background:transparent}
+body.suno-theme:has(.home-auralis-layer) .site-header,body.suno-theme:has(.home-auralis-layer) .site-footer{background:transparent;border-color:rgba(255,255,255,.1)}
+body.suno-theme:has(.home-auralis-layer) .site-footer{z-index:1}

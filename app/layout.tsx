@@ -7,6 +7,7 @@ import "./companion.css";
 import "./companion-reactions.css";
 import "./companion-home.css";
 import "./materials.css";
+import "./suno-theme.css";
 import { CompanionHelper } from "@/components/companion";
 import { StoreProvider } from "@/components/store";
 import { AuthProvider } from "@/components/auth-context";
@@ -62,7 +63,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-type="software">
-      <body>
+      <body className="suno-theme">
         <AuthProvider>
           <StoreProvider>
             <a className="skip-link" href="#main">

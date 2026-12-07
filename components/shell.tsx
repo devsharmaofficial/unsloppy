@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X, Heart, FolderOpen, LogIn, LogOut, User } from 'lucide-react';
 import { Mark } from './ui-kit';
 import { useAuth } from './auth-context';
+import './footer.css';
 
 export function Header() {
   const path = usePathname();
@@ -148,30 +149,22 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-top">
-        <div>
+        <div className="footer-intro">
           <Link className="wordmark" href="/">
             <Mark />
             unsloppy
           </Link>
-          <p>A little help. A lot more you.</p>
+          <p>An easier way to turn a rough idea into work that feels like you.</p>
         </div>
-        <div className="footer-links">
-          <Link href="/explore">Find your person</Link>
-          <Link href="/how-it-works">How it works</Link>
-          <Link href="/join">For creators</Link>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Service</Link>
-          <Link href="/help">Help &amp; our promise</Link>
-          <Link href="/sign-in">Sign in</Link>
-          <Link href="/sign-up">Create account</Link>
+        <div className="footer-link-columns">
+          <div><h3>Product</h3><Link href="/how-it-works">How it works</Link><Link href="/explore">Find your person</Link><Link href="/join">For creators</Link><Link href="/pricing">Pricing</Link></div>
+          <div><h3>Company</h3><Link href="/about">About</Link><Link href="/help">Our promise</Link><Link href="/sign-in">Sign in</Link><Link href="/sign-up">Create account</Link></div>
+          <div><h3>Resources</h3><Link href="/help">Help</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/help">Contact</Link></div>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Unsloppy</span>
-        <span>Sample creators · Live requests require sign in</span>
-        <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">
-          Photographs via Unsplash
-        </a>
+        <span>Designed for less noise.</span>
+        <span><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>© {new Date().getFullYear()} Unsloppy</span>
       </div>
     </footer>
   );
