@@ -6,7 +6,8 @@ import { GoogleSignInButton } from '@/components/google-sign-in-button';
 import { useAuth } from '@/components/auth-context';
 import './sign-up.css';
 
-function SignUpForm() {
+function AuthSplitForm({ mode }: { mode: 'signin' | 'signup' }) {
+  const isSignIn = mode === 'signin';
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'customer' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -38,16 +39,28 @@ function SignUpForm() {
     setLoading(true);
     setError('');
     try {
-      const r = await fetch('/api/auth/register', {
+      const endpoint = isSignIn ? '/api/auth/login' : '/api/auth/register';
+      const payload = isSignIn ? { email: form.email, password: form.password } : form;
+      const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
       const b = (await r.json()) as { error?: string };
       if (!r.ok) throw new Error(b.error);
-      window.location.href = form.role === 'creator' ? '/join' : '/workspace';
+      window.location.href = isSignIn
+        ? '/workspace'
+        : form.role === 'creator'
+          ? '/join'
+          : '/workspace';
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create your account.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : isSignIn
+            ? 'Could not sign in.'
+            : 'Could not create your account.',
+      );
     } finally {
       setLoading(false);
     }
@@ -55,9 +68,22 @@ function SignUpForm() {
 
   return (
     <main id="main" className="signup-clean">
-      <header className="signup-nav"><Link href="/" aria-label="Unsloppy home" className="signup-logo">✳</Link><nav aria-label="Signup navigation"><Link href="/how-it-works">Overview</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/help">FAQ</Link></nav></header>
+      <header className="signup-nav"><Link href="/" aria-label="Unsloppy home" className="signup-logo">✳</Link><nav aria-label="Auth navigation"><Link href="/how-it-works">Overview</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/help">FAQ</Link></nav></header>
       <div className="signup-layout"><div className="signup-form">
-        <h1>{details ? 'Make yourself at home.' : 'Welcome to Unsloppy'}<span>{details ? 'A few details to get started.' : 'Your creative space, made simple.'}</span></h1>
+        <h1>
+          {details
+            ? isSignIn
+              ? 'Welcome back.'
+              : 'Make yourself at home.'
+            : 'Welcome to Unsloppy'}
+          <span>
+            {details
+              ? isSignIn
+                ? 'Enter your password to sign in.'
+                : 'A few details to get started.'
+              : 'Your creative space, made simple.'}
+          </span>
+        </h1>
 
         <div style={{ marginTop: '1.5rem' }}>
           <GoogleSignInButton text="Continue with Google" />
@@ -68,10 +94,11 @@ function SignUpForm() {
         </div>
 
         <form onSubmit={submit} className="form-stack">
-          {details && <label>
+          {details && !isSignIn && <label>
             <span className="sr-only">Your name</span>
             <input
               required
+              placeholder="Your name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
@@ -88,7 +115,18 @@ function SignUpForm() {
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
           </label>
-          {details && <><label>
+          {details && isSignIn && <label>
+            <span className="sr-only">Password</span>
+            <input
+              type="password"
+              autoComplete="current-password"
+              required
+              placeholder="Your password"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+            />
+          </label>}
+          {details && !isSignIn && <><label>
             Password
             <input
               type="password"
@@ -116,17 +154,29 @@ function SignUpForm() {
             </p>
           )}
           <button type="submit" className="button primary" disabled={loading || authLoading}>
-            {loading ? 'Creating…' : member ? 'Continue to my space' : details ? 'Create account' : 'Continue with email'}
+            {loading
+              ? isSignIn
+                ? 'Signing in…'
+                : 'Creating…'
+              : member
+                ? 'Continue to my space'
+                : details
+                  ? isSignIn
+                    ? 'Sign in'
+                    : 'Create account'
+                  : 'Continue with email'}
           </button>
         </form>
-        <p className="signup-legal">By signing up, you agree to the <Link href="/terms">Terms of Use</Link>, <Link href="/privacy">Privacy Notice</Link>,<br /> and <Link href="/privacy">Cookie Notice</Link></p>
+        <p className="signup-legal">
+          By {isSignIn ? 'signing in' : 'signing up'}, you agree to the <Link href="/terms">Terms of Use</Link>, <Link href="/privacy">Privacy Notice</Link>,<br /> and <Link href="/privacy">Cookie Notice</Link>
+        </p>
 
       </div><aside className="signup-visual" aria-label="Creative work on Unsloppy"><div className="signup-preview"><div className="signup-preview-bar">✳ unsloppy <span>Your workspace</span></div><div className="signup-preview-body"><span className="signup-preview-label">ROOM FOR YOUR IDEAS</span><h2>What are you making?</h2><div className="signup-preview-grid"><div className="signup-paper"><small>WORDS</small><p>A good idea.<br/>In your own words.</p><i/><i/><i/></div><div className="signup-photo"><img src="/images/lake.jpg" alt="A mountain lake, a photo editing example"/><span>PHOTO EDITING</span></div></div><div className="signup-preview-task"><span>✳</span><div>Your next creative task<small>Start with a rough idea.</small></div><b>↗</b></div></div></div></aside></div>
     </main>
   );
 }
 
-export default function SignUpContent() {
+export function AuthSplitContent({ mode }: { mode: 'signin' | 'signup' }) {
   return (
     <Suspense
       fallback={
@@ -137,7 +187,11 @@ export default function SignUpContent() {
         </main>
       }
     >
-      <SignUpForm />
+      <AuthSplitForm mode={mode} />
     </Suspense>
   );
+}
+
+export default function SignUpContent() {
+  return <AuthSplitContent mode="signup" />;
 }
