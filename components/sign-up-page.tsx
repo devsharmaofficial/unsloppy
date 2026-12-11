@@ -1,6 +1,7 @@
 'use client';
 import { Suspense, useState, useEffect } from 'react';
 import Link from '@/components/native-link';
+import { Mark } from './ui-kit';
 import { useSearchParams } from 'next/navigation';
 import { GoogleSignInButton } from '@/components/google-sign-in-button';
 import { useAuth } from '@/components/auth-context';
@@ -68,20 +69,20 @@ function AuthSplitForm({ mode }: { mode: 'signin' | 'signup' }) {
 
   return (
     <main id="main" className="signup-clean">
-      <header className="signup-nav"><Link href="/" aria-label="Unsloppy home" className="signup-logo">✳</Link><nav aria-label="Auth navigation"><Link href="/how-it-works">Overview</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/help">FAQ</Link></nav></header>
+      <header className="signup-nav"><Link href="/" aria-label="Unsloppy home" className="signup-logo"><Mark /></Link><nav aria-label="Auth navigation"><Link href="/how-it-works">Overview</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/help">FAQ</Link></nav></header>
       <div className="signup-layout"><div className="signup-form">
         <h1>
           {details
             ? isSignIn
               ? 'Welcome back.'
-              : 'Make yourself at home.'
-            : 'Welcome to Unsloppy'}
+              : 'Create your account.'
+            : isSignIn ? 'Sign in to Unsloppy' : 'Create your account'}
           <span>
             {details
               ? isSignIn
                 ? 'Enter your password to sign in.'
                 : 'A few details to get started.'
-              : 'Your creative space, made simple.'}
+              : 'Keep your projects and feedback in one place.'}
           </span>
         </h1>
 
@@ -138,16 +139,7 @@ function AuthSplitForm({ mode }: { mode: 'signin' | 'signup' }) {
             />
             <span className="field-helper">At least 10 characters.</span>
           </label>
-          <label>
-            How will you use Unsloppy?
-            <select
-              value={form.role}
-              onChange={(e) => setForm({ ...form, role: e.target.value })}
-            >
-              <option value="customer">I need a creative</option>
-              <option value="creator">I make things for people</option>
-            </select>
-          </label></>}
+          <p className="signup-legal">Here as a creator? <Link href="/join">Join the creator waitlist</Link>.</p></>}
           {error && (
             <p className="field-error" role="alert">
               {error}
@@ -170,8 +162,13 @@ function AuthSplitForm({ mode }: { mode: 'signin' | 'signup' }) {
         <p className="signup-legal">
           By {isSignIn ? 'signing in' : 'signing up'}, you agree to the <Link href="/terms">Terms of Use</Link>, <Link href="/privacy">Privacy Notice</Link>,<br /> and <Link href="/privacy">Cookie Notice</Link>
         </p>
+        {isSignIn && (
+          <p className="signup-legal" style={{ marginTop: '14px' }}>
+            Need a project workspace? <Link href="/sign-up">Create an account</Link>
+          </p>
+        )}
 
-      </div><aside className="signup-visual" aria-label="Creative work on Unsloppy"><div className="signup-preview"><div className="signup-preview-bar">✳ unsloppy <span>Your workspace</span></div><div className="signup-preview-body"><span className="signup-preview-label">ROOM FOR YOUR IDEAS</span><h2>What are you making?</h2><div className="signup-preview-grid"><div className="signup-paper"><small>WORDS</small><p>A good idea.<br/>In your own words.</p><i/><i/><i/></div><div className="signup-photo"><img src="/images/lake.jpg" alt="A mountain lake, a photo editing example"/><span>PHOTO EDITING</span></div></div><div className="signup-preview-task"><span>✳</span><div>Your next creative task<small>Start with a rough idea.</small></div><b>↗</b></div></div></div></aside></div>
+      </div></div>
     </main>
   );
 }

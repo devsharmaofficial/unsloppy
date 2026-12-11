@@ -4,9 +4,9 @@ import { JsonLd } from '@/components/json-ld';
 import { buildPageMetadata, exploreCollectionSchema } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Find your person',
+  title: 'Find a creative',
   description:
-    'Browse sample creative profiles across writing, photo editing, visual design, and short video. Filter by craft, style, and illustrative task price.',
+    'Browse published creative profiles across writing, photo editing, design, and video.',
   path: '/explore',
 });
 

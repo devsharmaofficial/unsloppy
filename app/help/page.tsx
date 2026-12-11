@@ -3,7 +3,7 @@ import { JsonLd } from '@/components/json-ld';
 import { buildPageMetadata, webPageGraphSchema } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Answers about Unsloppy’s product preview, local browser storage, sample creator profiles, human-work standard, and exporting your briefs.';
+  'Answers about joining the creator waitlist, optional profiles, and using your Unsloppy account.';
 
 export const metadata = buildPageMetadata({
   title: 'Help & our promise',

@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'Create account',
-  description: 'Create an Unsloppy account to manage your creative briefs.',
+  description: 'Create an account to manage your creative projects.',
   path: '/sign-up',
   noindex: true,
 });

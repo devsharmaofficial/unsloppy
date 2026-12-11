@@ -1,7 +1,7 @@
 /* Adapted from DESIGN.md (getdesign.md Suno analysis). */
 @font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Inter';src:url('/fonts/inter-variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
-body.suno-theme{--font-body:'Inter',Arial,sans-serif;--font-display:'Inter',Arial,sans-serif;--font-editorial:'Instrument Serif',Georgia,serif}
+body.suno-theme{--font-body:'Inter',Arial,sans-serif;--font-display:'Inter',Arial,sans-serif;--font-editorial:'Inter',Arial,sans-serif}
 .suno-theme .simple-hero{padding-block:clamp(80px,12vw,180px);background:radial-gradient(ellipse at 75% 35%,#e6446817,transparent 65%)}
 .suno-theme .simple-hero h1{font-size:clamp(52px,7vw,96px);font-weight:400;line-height:1.04}
 .suno-theme .simple-hero em{font-style:normal;font-weight:400}
@@ -13,9 +13,9 @@ body.suno-theme{--paper:#101012;--white:#252529;--ink:#f7f4ef;--muted:#a3a3a3;--
 .suno-theme :is(.site-header,.mobile-nav,.site-footer,.signup-clean,.explore-page,.join-page,.brief-page,.people-section,.task-section,.process-section,.manifesto-section){background:#101012;border-color:#303032;color:#f7f4ef}
 .suno-theme :is(.creator-card,.task-card,.content-panel,.creator-form,.project-row,.faq-list,.creator-draft-card,.builder-main,.booking-card,.brief-review,.discovery-toolbar,.search-field,.empty-state,.promise-band,.promise-card,.workspace-tip,.upload-box,.review-notice,.category-option,.person-option,.auth-card,.buddy-panel){background:#19191b;border-color:#303032;color:#f7f4ef;box-shadow:none;border-radius:24px}
 .suno-theme .workspace-summary>:is(div,a){background:#252529;color:#f7f4ef;border-color:#303032}
-.suno-theme :is(h1,h2){font-family:var(--font-editorial),Georgia,serif;font-weight:300;letter-spacing:-.03em;line-height:1.08;font-variation-settings:'SOFT' 0,'WONK' 0}
+.suno-theme :is(h1,h2){font-family:var(--font-display),sans-serif;font-weight:500;letter-spacing:-.045em;line-height:1.12;font-variation-settings:normal}
 .suno-theme :is(h3,h4,.wordmark){font-family:var(--font-body),sans-serif;font-weight:500;letter-spacing:-.02em}
-.suno-theme :is(.page-intro h1,.workspace-heading h1){font-size:clamp(48px,7vw,90px)}
+.suno-theme :is(.page-intro h1,.workspace-heading h1){font-size:clamp(36px,5vw,64px)}
 .suno-theme .section-heading h2{font-size:clamp(36px,5vw,66px)}
 .suno-theme :is(.button,.google-btn,.creator-cta-primary){border-radius:999px;box-shadow:none;font-weight:500}
 .suno-theme :is(.button.primary,.button.cream,.creator-cta-primary){background:#f7f4ef;color:#101012;border:1px solid transparent}
@@ -87,6 +87,53 @@ body.suno-theme{--paper:#101012;--white:#252529;--ink:#f7f4ef;--muted:#a3a3a3;--
 @media(hover:hover){.suno-theme .footer-link-columns a:hover{color:#f7f4ef;text-decoration:underline;text-underline-offset:5px}.suno-theme .task-card:hover{box-shadow:none;transform:translateY(-2px)}}
 @media(max-width:900px){.suno-theme .comparison-track{grid-template-columns:1fr;max-width:640px;margin:auto;gap:24px}.suno-theme .footer-top{display:block}}
 @media(max-width:600px){.suno-theme :is(.container,.comparison-rail){width:calc(100% - 40px)}.suno-theme .section{padding-block:64px}.suno-theme .task-grid{grid-template-columns:1fr}.suno-theme .task-art{height:200px}.suno-theme .section-heading{gap:20px}.suno-theme .signup-nav nav{gap:12px;padding:12px;font-size:11px}.suno-theme .footer-link-columns{grid-template-columns:1fr 1fr}.suno-theme .footer-bottom>span:last-child{gap:16px}}
+/* Shared shell: one public action, equal edges and a compact type scale. */
+.suno-theme .site-header{height:80px;background:#101012}
+.suno-theme .header-inner{width:min(1200px,calc(100% - 64px));gap:24px}
+.suno-theme .container{width:min(1200px,calc(100% - 64px))}
+.suno-theme .wordmark{font-size:26px;letter-spacing:-1.2px;font-weight:500}
+.suno-theme .wordmark>svg{width:26px;height:26px;color:#efa9c8}
+.brand-mark{display:inline-block;object-fit:contain;flex-shrink:0}
+.suno-theme .wordmark>.brand-mark{width:32px;height:32px}
+.suno-theme .empty-mark .brand-mark{width:64px;height:64px}
+.suno-theme .desktop-nav{gap:28px;margin:0}
+.suno-theme .desktop-nav a,.suno-theme .header-signin{font-size:14px;color:#c5c1c9}
+.suno-theme .header-signin{min-height:44px;display:inline-flex;align-items:center}
+.suno-theme .header-actions{gap:24px}
+.account-menu{position:relative;font-size:14px}
+.account-menu summary{cursor:pointer;min-height:44px;align-content:center}
+.account-menu>div{position:absolute;right:0;top:52px;min-width:190px;display:grid;padding:12px;border:1px solid #454148;border-radius:12px;background:#19191c;box-shadow:0 12px 30px #0003}
+.account-menu>div>a,.account-menu>div>button{min-height:44px;display:flex;align-items:center;gap:10px;padding:10px;text-align:left}
+.account-menu>div>a:hover,.account-menu>div>button:hover{background:#303034;border-radius:6px}
+.suno-theme .header-cta{display:inline-flex;min-height:44px;padding:12px 20px;font-size:13px;margin:0}
+.suno-theme .button{font-weight:500;transition:background .15s,transform .15s}
+.suno-theme .button:hover{transform:translateY(-1px)}
+.suno-theme .button:active{transform:translateY(1px)}
+.suno-theme em{font-family:inherit;font-style:normal;letter-spacing:inherit;color:inherit}
+.suno-theme .footer-top{grid-template-columns:1fr 1fr;gap:64px}
+.suno-theme .footer-link-columns{grid-template-columns:1fr 1fr;margin:0}
+.suno-theme .footer-intro>p{font-family:var(--font-body);font-size:16px;line-height:1.65;letter-spacing:0;margin-top:24px}
+.suno-theme .footer-bottom{font-size:13px}
+.suno-theme .site-footer{padding-top:64px}
+.suno-theme .text-link{font-weight:500;gap:8px}
+.suno-theme :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #f1a8c5!important;outline-offset:4px!important}
+.suno-theme h1[tabindex]:focus{outline:2px solid #f1a8c5;outline-offset:4px}
+.suno-theme .page-intro{padding-block:64px 40px}
+.suno-theme :is(input,select,textarea){font-size:16px}
+.suno-theme .signup-visual{display:none}
+.suno-theme .signup-layout{display:block;min-height:0;padding:64px 24px 80px}
+.suno-theme .signup-form{max-width:440px;width:100%;margin:0 auto;padding:0}
+.suno-theme .signup-form h1{font-size:36px;letter-spacing:-.04em}
+.suno-theme .signup-form h1 span{font-size:16px;margin-top:16px}
+.suno-theme .signup-nav{max-width:1200px;margin:auto;padding:24px 32px}
+.suno-theme .signup-nav nav{background:transparent}
+.suno-theme .signup-form .form-stack input{height:54px;border-radius:999px;background:#19191c;border:1px solid #555158}
+.suno-theme .signup-form .google-btn{width:100%;justify-content:center;min-height:52px}
+.suno-theme .signup-legal{font-size:13px}
+@media(max-width:1000px){.suno-theme .desktop-nav,.suno-theme .header-actions .desktop-only{display:none}.suno-theme .menu-toggle{display:inline-flex}.suno-theme .mobile-nav{display:flex;position:absolute;inset:80px 0 auto;background:#101012;padding:24px 32px;flex-direction:column;border-bottom:1px solid #303034}.suno-theme .mobile-nav>a,.suno-theme .mobile-nav>button{min-height:52px;display:flex;align-items:center;gap:12px}}
+@media(max-width:600px){.suno-theme .container,.suno-theme .header-inner{width:calc(100% - 40px)}.suno-theme .header-actions{gap:8px}.suno-theme .header-cta{padding:12px 14px;font-size:12px}.suno-theme .wordmark{font-size:23px}.suno-theme .wordmark>svg{width:22px}.suno-theme .footer-top{display:grid;grid-template-columns:1fr;gap:40px}.suno-theme .footer-link-columns>div:last-child{grid-column:auto}.suno-theme .signup-nav{padding:24px}.suno-theme .signup-nav nav{gap:16px}}
+@media(max-width:350px){.suno-theme .header-inner{width:calc(100% - 24px);gap:8px}.suno-theme .wordmark{font-size:20px;gap:4px}.suno-theme .header-actions{gap:4px}.suno-theme .header-cta{font-size:11px;padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){.suno-theme *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 body.suno-theme:has(.home-auralis-layer){background:#010103}
 .home-auralis-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .home-auralis-page{position:relative;z-index:1}

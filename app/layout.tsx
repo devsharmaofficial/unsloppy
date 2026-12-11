@@ -8,7 +8,6 @@ import "./companion-reactions.css";
 import "./companion-home.css";
 import "./materials.css";
 import "./suno-theme.css";
-import { CompanionHelper } from "@/components/companion";
 import { StoreProvider } from "@/components/store";
 import { AuthProvider } from "@/components/auth-context";
 import { Header, Footer } from "@/components/shell";
@@ -33,10 +32,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/unsloppy-logo-shaded.svg", type: "image/svg+xml" },
       { url: "/logo-120.png", sizes: "120x120", type: "image/png" },
     ],
-    shortcut: "/favicon.svg",
+    shortcut: "/brand/unsloppy-logo-shaded.svg",
     apple: "/logo-120.png",
   },
   openGraph: {
@@ -72,7 +71,6 @@ export default function RootLayout({
             <Header />
             {children}
             <Footer />
-            <CompanionHelper />
           </StoreProvider>
         </AuthProvider>
       </body>

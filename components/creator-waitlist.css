@@ -1,13 +1,15 @@
 body:has(.creator-waitlist) :is(.site-header,.site-footer,.buddy-widget){display:none}
-.creator-waitlist:has(.waitlist-landing){background:radial-gradient(ellipse at 50% 10%,#e6446812,transparent 60%),#101012}
+.creator-waitlist:has(.waitlist-landing){background:#101012}
 .creator-waitlist:has(.waitlist-landing) .waitlist-wrap{max-width:1000px}
 .waitlist-brand span{display:inline-block;margin-left:16px;padding-left:16px;border-left:1px solid #454548;font-size:12px;letter-spacing:0;color:#a3a3a3;vertical-align:middle}
+.waitlist-brand>.brand-mark{width:32px;height:32px;margin-right:8px}
 .waitlist-landing{max-width:740px;margin:50px auto 0;text-align:center}
-.waitlist-kicker{font-size:11px;letter-spacing:.15em;color:#fd9fcb}
-.suno-theme .waitlist-landing h1{font-size:clamp(48px,7vw,88px);line-height:1.03;font-weight:400;letter-spacing:-.035em;margin:28px 0 24px}
-.waitlist-landing h1 em{font:inherit;color:#f7f4ef}
+.waitlist-kicker{font-size:13px;letter-spacing:.05em;color:#d4b3c3}
+.suno-theme .waitlist-landing h1{font-size:clamp(40px,6vw,72px);line-height:1.08;font-weight:500;letter-spacing:-.05em;margin:28px 0 24px}
+.waitlist-landing h1 em{font:inherit;color:#a9a6ae}
 .waitlist-landing>p{max-width:470px;margin:0 auto 32px;color:#a3a3a3;font-size:17px;line-height:1.6}
 .waitlist-landing form{max-width:580px;margin:auto}
+.creator-waitlist .waitlist-email-label{font-size:13px;text-align:left;margin:0 0 10px 20px;color:#c5c1c9}
 .waitlist-email-row{display:flex;gap:8px;padding:6px;background:#19191b;border:1px solid #ffffff22;border-radius:999px}
 .suno-theme .waitlist-email-row input{min-width:0;flex:1;background:transparent;border:0;border-radius:999px;height:52px;padding-left:20px}
 .waitlist-email-row button{flex-shrink:0;padding-inline:24px}

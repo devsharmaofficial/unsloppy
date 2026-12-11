@@ -1,0 +1,10 @@
+.home-comparisons-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.home-comparisons-grid article{min-width:0}
+.compare-playback{position:absolute;bottom:12px;left:calc(50% - 22px);z-index:8;width:44px;height:44px;display:grid;place-items:center;background:#19191b;color:#fff;border:1px solid #777;border-radius:50%}
+.home-comparisons-grid h3{font-size:16px;font-weight:500;margin-bottom:16px;color:#c2c2c1}
+.home-comparisons .image-compare{border:1px solid #ffffff20;background:#19191b;aspect-ratio:4/3;touch-action:pan-y}
+.home-comparisons .image-compare-photo{object-fit:contain;background:#19191b}
+.home-comparisons .image-compare-knob{width:44px;height:44px;font-size:23px;background:#f7f4ef;color:#101012}
+.home-comparisons .image-compare-tag{font-size:12px;padding:6px 12px;top:12px;left:12px}
+.home-comparisons .image-compare-tag-right{left:auto;right:12px}
+@media(max-width:1000px){.home-comparisons-grid{grid-template-columns:1fr;max-width:720px;margin-inline:auto;gap:36px}.home-comparisons .image-compare{aspect-ratio:16/9}}
