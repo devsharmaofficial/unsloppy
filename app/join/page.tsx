@@ -1,9 +1,9 @@
-import JoinContent from '@/components/join-page';
+import JoinContent from '@/components/creator-waitlist';
 import { JsonLd } from '@/components/json-ld';
 import { buildPageMetadata, webPageGraphSchema } from '@/lib/seo';
 
 const DESCRIPTION =
-  'For writers, photo editors, visual designers, and video editors: draft and export a creative profile around your style and small-task terms.';
+  'Join the Unsloppy creator waitlist. Share your craft and email to hear when creator spots open.';
 
 export const metadata = buildPageMetadata({
   title: 'For creators',

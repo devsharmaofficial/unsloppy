@@ -1,4 +1,7 @@
 import {sqliteTable,text,integer,index,uniqueIndex} from 'drizzle-orm/sqlite-core';
+export const creatorWaitlist=sqliteTable('creator_waitlist',{
+  id:text('id').primaryKey(),email:text('email').notNull(),craft:text('craft').notNull(),portfolio:text('portfolio'),createdAt:integer('created_at').notNull(),
+},t=>[uniqueIndex('creator_waitlist_email').on(t.email)]);
 
 // Identity IDs must come from a verified server-side authentication provider.
 export const members=sqliteTable('members',{
