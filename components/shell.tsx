@@ -7,7 +7,7 @@ import { Mark } from './ui-kit';
 import { useAuth } from './auth-context';
 import './footer.css';
 
-const links = [{ href: '/explore', label: 'Find a creative' }, { href: '/how-it-works', label: 'How it works' }];
+const links = [{ href: '/explore', label: 'Creator directory' }, { href: '/how-it-works', label: 'How it works' }];
 const focusedRoutes = ['/join', '/sign-in', '/sign-up'];
 
 export function Header() {
@@ -48,10 +48,10 @@ export function Footer() {
     <div className="container footer-top">
       <div className="footer-intro"><Link className="wordmark" href="/"><Mark />unsloppy</Link><p>Small creative tasks.<br />People with a point of view.</p></div>
       <nav className="footer-link-columns" aria-label="Footer">
-        <div><h3>Unsloppy</h3><Link href="/explore">Find a creative</Link><Link href="/how-it-works">How it works</Link><Link href="/join">Creator waitlist</Link></div>
+        <div><h3>Unsloppy</h3><Link href="/explore">Creator directory</Link><Link href="/how-it-works">How it works</Link><Link href="/join">Creator waitlist</Link></div>
         <div><h3>Support</h3><Link href="/help">Help & questions</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
       </nav>
     </div>
-    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Unsloppy</span><span>Writing · Photos · Design · Video</span></div>
+    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Unsloppy</span><span><a href="#main">Back to top ↑</a></span></div>
   </footer>;
 }

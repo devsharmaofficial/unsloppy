@@ -8,7 +8,7 @@ export const SITE_NAME = 'Unsloppy';
 export const SITE_CONTACT_EMAIL = 'devsharmaofficial.id@gmail.com';
 export const DEFAULT_TITLE = 'Unsloppy — Small Creative Tasks With a Human Touch';
 export const DEFAULT_DESCRIPTION =
-  'Find a writer, photo editor, visual designer, or video editor for small creative tasks. Share a rough brief and get work that feels like you.';
+  'Join the Unsloppy creator waitlist for small creative projects, from editing a toast to scoring a short film. All skills welcome.';
 
 export const DEFAULT_OG_IMAGE = {
   url: '/og-image.png',

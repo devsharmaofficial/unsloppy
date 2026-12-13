@@ -148,3 +148,9 @@ body.suno-theme:has(.home-auralis-layer){background:#010103}
 .suno-theme .home-auralis-page .simple-hero{background:transparent}
 body.suno-theme:has(.home-auralis-layer) .site-header,body.suno-theme:has(.home-auralis-layer) .site-footer{background:transparent;border-color:rgba(255,255,255,.1)}
 body.suno-theme:has(.home-auralis-layer) .site-footer{z-index:1}
+.suno-theme :is(.marketing-page,.creator-waitlist,.info-page,.directory-preview) .button.primary{background:#f3f987;color:#16170c;border:0}
+.suno-theme .site-header .header-cta{background:transparent;border:1px solid #ffffff45;color:#fafafa}
+@media(hover:hover){
+ .suno-theme :is(.marketing-page,.creator-waitlist,.info-page,.directory-preview) .button.primary:hover{background:#faffb5}
+ .suno-theme .site-header .header-cta:hover{background:#303035}
+}
