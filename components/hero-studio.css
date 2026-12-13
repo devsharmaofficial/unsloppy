@@ -1,0 +1,22 @@
+.suno-theme .studio-hero{grid-template-columns:1fr 1.12fr;gap:24px;min-height:min(820px,calc(100svh - 80px));padding-block:52px 72px}
+.suno-theme .studio-hero h1{font-size:clamp(48px,5.5vw,78px);letter-spacing:-.065em;line-height:1.04;margin:28px 0}
+.studio-hero h1>span{color:#b6b0bb}
+.studio-hero .release-label{font-size:14px;color:#bfb7c5}
+.studio-hero-copy>p{font-size:18px;line-height:1.65}
+.studio-hero .studio-actions{gap:24px;margin-top:36px}
+.studio-hero .studio-hero-note{font-size:13px;margin-top:18px}
+.hero-sculpture{position:relative;isolation:isolate;min-width:0;height:610px}
+.sculpture-stage{position:absolute;inset:0 0 35px;z-index:1;contain:layout paint}
+.sculpture-stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 400ms ease}
+.sculpture-stage[data-ready] canvas{opacity:1}
+.sculpture-fallback{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;opacity:.9;transition:opacity 250ms ease}
+.sculpture-stage[data-ready] .sculpture-fallback{opacity:0}
+.sculpture-shadow{position:absolute;width:60%;height:28px;left:20%;bottom:78px;background:#000;border-radius:50%;filter:blur(16px);opacity:.75;transform:rotate(-8deg)}
+.sculpture-caption{position:absolute;bottom:18px;left:14%;right:10%;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#a6a0ac;font-size:12px;padding-top:16px;border-top:1px solid #ffffff14}
+.sculpture-caption>span:first-child{font-size:10px;letter-spacing:.22em;color:#e0dce3}
+.studio-services{border-top:1px solid #ffffff14}
+.studio-invite{background:#171619;border-block:1px solid #ffffff12}
+@media(max-width:1050px){.hero-sculpture{height:520px}}
+@media(max-width:760px){.suno-theme .studio-hero{grid-template-columns:1fr;padding-block:48px;gap:8px;min-height:0}.suno-theme .studio-hero h1{font-size:clamp(48px,9vw,70px)}.hero-sculpture{height:440px;width:100%;margin:auto}.studio-hero .studio-actions>.button{width:auto}.sculpture-caption{left:10%;right:10%}.sculpture-shadow{bottom:68px}}
+@media(max-width:450px){.hero-sculpture{height:380px}.studio-hero .studio-actions{gap:20px}.studio-hero .studio-actions .button{padding:16px 22px}.studio-hero .studio-actions .text-link{font-size:14px}.sculpture-caption{font-size:11px}.studio-service{padding:22px 24px 22px 62px}.studio-service>svg:first-child{position:absolute;left:24px;top:24px;width:20px;height:20px;margin:0}.studio-service h3{font-size:19px}.studio-service p{font-size:14px;margin:0}.studio-service .service-arrow{top:25px;width:16px}}
+@media(prefers-reduced-motion:reduce){.sculpture-stage *{transition:none!important}}
