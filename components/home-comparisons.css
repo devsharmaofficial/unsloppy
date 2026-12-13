@@ -1,10 +1,43 @@
-.home-comparisons-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.home-comparisons-grid article{min-width:0}
 .compare-playback{position:absolute;bottom:12px;left:calc(50% - 22px);z-index:8;width:44px;height:44px;display:grid;place-items:center;background:#19191b;color:#fff;border:1px solid #777;border-radius:50%}
-.home-comparisons-grid h3{font-size:16px;font-weight:500;margin-bottom:16px;color:#c2c2c1}
-.home-comparisons .image-compare{border:1px solid #ffffff20;background:#19191b;aspect-ratio:4/3;touch-action:pan-y}
-.home-comparisons .image-compare-photo{object-fit:contain;background:#19191b}
-.home-comparisons .image-compare-knob{width:44px;height:44px;font-size:23px;background:#f7f4ef;color:#101012}
-.home-comparisons .image-compare-tag{font-size:12px;padding:6px 12px;top:12px;left:12px}
-.home-comparisons .image-compare-tag-right{left:auto;right:12px}
-@media(max-width:1000px){.home-comparisons-grid{grid-template-columns:1fr;max-width:720px;margin-inline:auto;gap:36px}.home-comparisons .image-compare{aspect-ratio:16/9}}
+.studio-home #examples {
+ display:grid;
+ grid-template-columns:1fr 1.85fr;
+ gap:6%;
+ align-items:center;
+ padding-block:clamp(68px,9vw,144px);
+ scroll-margin-top:0;
+}
+#examples p {font-size:18px;line-height:1.5;color:var(--studio-secondary);margin:20px 0 28px}
+.example-options {display:flex;flex-direction:column}
+.example-options button {
+ display:flex;
+ align-items:center;
+ gap:14px;
+ color:var(--studio-secondary);
+ border-top:1px solid #ffffff24;
+ padding:16px 0;
+ font-size:18px;
+ font-weight:600;
+ transition:color .2s;
+}
+.example-options svg:last-child {margin-left:auto;opacity:0;transition:opacity .2s}
+.example-options button:is(:hover,[aria-pressed=true]) {color:var(--studio-blue)}
+.example-options button[aria-pressed=true] svg:last-child {opacity:1}
+#examples .image-compare {
+ aspect-ratio:16/9;
+ border-radius:20px;
+ box-shadow:0 20px 50px -18px #0009,0 0 0 1px #151c4512;
+ touch-action:pan-y;
+}
+#examples .image-compare-tag {background:#10132de6;color:white;border-radius:32px}
+#examples .image-compare-knob {color:#101012;background:white}
+#examples :focus-visible {outline:3px solid var(--studio-blue);outline-offset:4px}
+@media(max-width:900px) {
+ .studio-home #examples {grid-template-columns:1fr;gap:24px;text-align:center}
+ #examples p {font-size:16px;margin:14px auto 22px;max-width:38ch}
+ .example-options {flex-direction:row;justify-content:center;gap:4px}
+ .example-options button {border:none;border-radius:32px;padding:12px;font-size:15px;gap:6px}
+ .example-options button[aria-pressed=true] {color:#101012;background:var(--studio-blue)}
+ .example-options svg:last-child {display:none}
+}
+@media(max-width:420px) {.example-options svg {display:none}}
