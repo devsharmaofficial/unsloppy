@@ -29,7 +29,7 @@ export async function POST(request:Request){
 export async function PATCH(request:Request){
  const id=identity(request);if(!id)return Response.json({error:'This link has expired. Join again to request a new email link.'},{status:401});
  try{const raw=await request.text();if(raw.length>4096)return Response.json({error:'Request too large.'},{status:413});
- const data=z.object({craft:z.enum(['writing','photo','design','video']),portfolio:z.union([z.literal(''),z.string().url().max(500).refine(v=>/^https?:\/\//i.test(v))])}).safeParse(JSON.parse(raw));
+ const data=z.object({craft:z.string().trim().min(1).max(500),portfolio:z.union([z.literal(''),z.string().url().max(500).refine(v=>/^https?:\/\//i.test(v))])}).safeParse(JSON.parse(raw));
  if(!data.success)return Response.json({error:'Check your craft and work link.'},{status:400});
  const rows=await getDb().update(creatorWaitlist).set(data.data).where(eq(creatorWaitlist.id,id)).returning({id:creatorWaitlist.id});
  return rows.length?Response.json({ok:true}):Response.json({error:'This signup was not found.'},{status:404});
