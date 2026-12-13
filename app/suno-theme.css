@@ -109,6 +109,14 @@ body.suno-theme{--paper:#101012;--white:#252529;--ink:#f7f4ef;--muted:#a3a3a3;--
 .suno-theme .button{font-weight:500;transition:background .15s,transform .15s}
 .suno-theme .button:hover{transform:translateY(-1px)}
 .suno-theme .button:active{transform:translateY(1px)}
+.suno-theme .button:active{transform:scale(.98)}
+.suno-theme .button:focus-visible{transform:none}
+.suno-theme p{ text-wrap:pretty }
+.suno-theme :is(h1,h2){text-wrap:balance}
+.suno-theme .desktop-nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration-thickness:1px;text-underline-offset:7px}
+.suno-theme .desktop-nav a[aria-current=page]{color:#f7f4ef;text-decoration:underline}
+.suno-theme .site-header{border-bottom-color:#ffffff12}
+@media(hover:none){.suno-theme .button:hover{transform:none}}
 .suno-theme em{font-family:inherit;font-style:normal;letter-spacing:inherit;color:inherit}
 .suno-theme .footer-top{grid-template-columns:1fr 1fr;gap:64px}
 .suno-theme .footer-link-columns{grid-template-columns:1fr 1fr;margin:0}
