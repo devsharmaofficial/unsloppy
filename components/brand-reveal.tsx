@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-const SESSION_KEY = 'unsloppy:intro:v1';
+const SESSION_KEY = 'unsloppy:intro:v2';
 
 export default function BrandReveal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -33,12 +33,17 @@ export default function BrandReveal() {
     dialog.showModal();
     document.body.style.overflow = 'hidden';
     video.src = window.matchMedia('(max-width: 600px)').matches
-      ? '/brand/unsloppy-intro-vertical.mp4'
-      : '/brand/unsloppy-intro-widescreen.mp4';
-    video.playbackRate = 1.5;
-    void video.play().catch(dismiss);
+      ? '/brand/unsloppy-premium-vertical-with-sound.mp4'
+      : '/brand/unsloppy-premium-widescreen-with-sound.mp4';
+    // Try the supplied sound first. If the browser blocks audible autoplay,
+    // keep the reveal running silently and let the visitor enable it.
+    video.muted = false;
+    void video.play().catch(() => {
+      video.muted = true;
+      void video.play().catch(dismiss);
+    });
     // A slow connection must never leave the visitor waiting for the site.
-    const deadline = setTimeout(dismiss, 4500);
+    const deadline = setTimeout(dismiss, 7000);
     const remember = () => {
       try { sessionStorage.setItem(SESSION_KEY, 'seen'); } catch { /* Optional enhancement. */ }
     };
@@ -56,10 +61,18 @@ export default function BrandReveal() {
     };
   }, []);
 
+  const enableSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = false;
+    void video.play().catch(() => { video.muted = true; });
+  };
+
   return <dialog ref={dialogRef} className="brand-intro" aria-label="Welcome to Unsloppy"
     onCancel={(event) => { event.preventDefault(); dismissRef.current(); }}>
-    <video ref={videoRef} className="brand-intro-video" muted playsInline preload="none"
+    <video ref={videoRef} className="brand-intro-video" playsInline preload="none"
       aria-hidden="true" onEnded={() => dismissRef.current()} onError={() => dismissRef.current()} />
+    <button type="button" className="brand-intro-sound" onClick={enableSound}>Sound on</button>
     <button type="button" className="brand-intro-skip" onClick={() => dismissRef.current()}>Skip intro <span aria-hidden="true">↗</span></button>
   </dialog>;
 }
