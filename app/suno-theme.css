@@ -1,24 +1,7 @@
 /* Adapted from DESIGN.md (getdesign.md Suno analysis). */
 @font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Inter';src:url('/fonts/inter-variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif-italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
-body.suno-theme{
- --font-body:'DM Sans','Inter',Arial,sans-serif;
- --font-display:'Instrument Serif',Georgia,serif;
- --font-editorial:var(--font-display);
- font-family:var(--font-body);
-}
-body.suno-theme main :is(h1,h2){
- font-family:var(--font-display);
- font-weight:400;
- letter-spacing:-.025em;
-}
-body.suno-theme main :is(h1,h2) :is(span,em){
- font-family:inherit;
- font-style:italic;
- font-weight:400;
-}
-body.suno-theme :is(button,input,textarea,select,nav,h3,h4){font-family:var(--font-body)}
+body.suno-theme{--font-body:'Inter',Arial,sans-serif;--font-display:'Inter',Arial,sans-serif;--font-editorial:'Inter',Arial,sans-serif}
 .suno-theme .simple-hero{padding-block:clamp(80px,12vw,180px);background:radial-gradient(ellipse at 75% 35%,#e6446817,transparent 65%)}
 .suno-theme .simple-hero h1{font-size:clamp(52px,7vw,96px);font-weight:400;line-height:1.04}
 .suno-theme .simple-hero em{font-style:normal;font-weight:400}

@@ -8,7 +8,12 @@ body:has(.brand-intro[open]){overflow:hidden}
 .suno-theme:has(.studio-home) .header-inner :is(.wordmark,.desktop-nav a,.header-signin,.menu-toggle,.account-menu summary){color:#faf7f1}
 .suno-theme:has(.studio-home) .wordmark :is(img,svg){filter:brightness(0) invert(1)}
 .suno-theme:has(.studio-home) :is(.site-header .header-cta,.commission .button.primary){background:#07070a;color:white;border:none}
-
+@font-face {
+ font-family: StudioDisplay;
+ src: url('/fonts/bricolage-grotesque-700.ttf') format('truetype');
+ font-weight: 700;
+ font-display: swap;
+}
 .suno-theme:has(.studio-home) {
  --studio-blue:#d5bade;
  --studio-ink:#faf7f1;
@@ -18,7 +23,7 @@ body:has(.brand-intro[open]){overflow:hidden}
 }
 .suno-theme .studio-home {background:var(--studio-paper);color:var(--studio-ink)}
 .suno-theme .studio-home :is(h1,h2) {
- font:400 clamp(44px,5vw,78px)/1.04 var(--font-editorial);
+ font:700 clamp(40px,4.6vw,72px)/1.01 StudioDisplay,'DM Sans',sans-serif;
  letter-spacing:-.05em;
  color:var(--studio-ink);
  margin:0;
@@ -40,7 +45,7 @@ body:has(.brand-intro[open]){overflow:hidden}
 .suno-theme:has(.studio-home) .skip-link {background:#101012;color:white;border-radius:10px}
 .suno-theme:has(.studio-home) .skip-link:not(:focus) {clip-path:inset(100%);pointer-events:none}
 .suno-theme .studio-home .studio-invite {
- background:linear-gradient(transparent,#101012 99%);
+ background:radial-gradient(ellipse at 50% 60%,#29202b,transparent 72%);
  padding:clamp(72px,9vw,140px) 0;
 }
 .studio-home .studio-invite p {
@@ -59,29 +64,38 @@ body:has(.brand-intro[open]){overflow:hidden}
 }
 .suno-theme:has(.studio-home) .site-footer a:hover {color:var(--studio-blue)}
 
-
+@font-face {
+ font-family: FilmSerif;
+ src:url('/fonts/instrument-serif.ttf');
+ font-display:swap;
+}
 .suno-theme:has(.studio-home) .header-inner{width:90%}
-
+@font-face {
+ font-family: FilmSerif;
+ src:url('/fonts/instrument-serif-italic.ttf') format('truetype');
+ font-style:italic;
+ font-display:swap;
+}
 .commission{
  position:relative;isolation:isolate;display:flex;align-items:center;
  min-height:max(660px,100svh);padding:110px 7% 92px;overflow:hidden;
-
+ background:#111c2c url('/video/aurora.jpg') 70% center/cover;
 }
-.hero-film,.film-layer::after{
+.hero-film,.commission::after{
  position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 }
 .hero-film{object-fit:cover;object-position:70% center;z-index:-2}
-.film-layer::after{
+.commission::after{
  content:"";z-index:-1;
- background:linear-gradient(180deg,#05101e99,transparent 26%,transparent 68%,#101012aa),
+ background:linear-gradient(180deg,#05101e99,transparent 26%,transparent 68%,#101012),
  linear-gradient(90deg,#070e1cc9,#0c172977 40%,transparent 70%);
 }
 .suno-theme .studio-home .commission h1{
- font:400 clamp(42px,5.6vw,110px)/1 var(--font-editorial);
+ font:400 clamp(42px,5.6vw,110px)/1 FilmSerif,Georgia,serif;
  letter-spacing:-.028em;color:#fffaf1
 }
 .studio-home .commission h1 span{
- font:italic clamp(76px,8.6vw,162px)/1.06 var(--font-editorial);
+ font:italic clamp(76px,8.6vw,162px)/1.06 FilmSerif,Georgia,serif;
  letter-spacing:-.04em;color:inherit
 }
 .commission-copy p{
@@ -89,47 +103,21 @@ body:has(.brand-intro[open]){overflow:hidden}
  max-width:34ch;color:#fffaf1;margin:24px 0 0;text-wrap:balance
 }
 .studio-actions{margin-top:30px}
-.studio-scroll{position:absolute;bottom:32px;display:flex;align-items:center;color:white;height:46px}
+.commission-copy .opening-note{font-size:14px;margin-top:14px;color:#e1dedc}
+.studio-scroll,.hero-playback{position:absolute;bottom:32px;display:flex;align-items:center;color:white;height:46px}
 .studio-scroll{left:7%;gap:12px;font-size:14px}
 .studio-scroll span{font-size:22px}
+.hero-playback{right:5%;width:46px;justify-content:center;border:1px solid #ffffff80;background:#10101244;border-radius:50%}
+.hero-playback:hover{background:#ffffff30}
 .studio-invite .film-trigger{display:flex;margin:18px auto}
 @media(max-width:760px){
  .commission{align-items:flex-start;padding: max(112px,15svh) 6% 96px;min-height:max(690px,100svh)}
- .film-layer::after{background:linear-gradient(#071225bd,#0b192f94 41%,transparent 64%,#101012aa)}
- .hero-film,.film-layer{object-position:60% center;background-position:60% center}
+ .commission::after{background:linear-gradient(#071225bd,#0b192f94 41%,transparent 64%,#101012)}
+ .hero-film,.commission{object-position:60% center;background-position:60% center}
  .suno-theme .studio-home .commission h1{font-size:10vw}
  .studio-home .commission h1 span{font-size:15vw}
  .commission-copy p{margin-top:16px;max-width:29ch}
  .studio-actions{margin-top:22px}
  .commission .studio-actions .button{width:auto}
- .studio-scroll{bottom:16px}
-}
-.studio-home{position:relative;isolation:isolate;--travel:0;--arrival:0}
-.film-layer{
- position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden;
- isolation:isolate;z-index:-1;pointer-events:none;
- background:#111c2c url('/video/aurora.jpg') 70% center/cover;
-}
-.hero-film{transform:scale(calc(1 + var(--travel)*.09 + var(--arrival)*.05));transform-origin:68% 50%}
-.film-layer::before{
- content:"";position:absolute;inset:0;
- background:#080a13;opacity:calc(var(--travel)*.56 + var(--arrival)*.16)
-}
-.studio-home #examples{
- min-height:88svh;
- transform:perspective(1400px) translateY(calc((1 - var(--travel))*10vh)) rotateX(calc((1 - var(--travel))*14deg));
-}
-.studio-home .studio-invite{min-height:65svh;display:grid;align-items:center}
-.studio-home .studio-invite .container{transform:translateY(calc((1 - var(--arrival))*44px))}
-.studio-home #examples h2 span,.studio-home .studio-invite h2 span{color:#ffe2c5}
-.studio-home #examples p,.studio-home .studio-invite p,.studio-home .example-options button{color:#efedf3}
-.studio-home .example-options button[aria-pressed=true]{color:#ffddb9}
-@media(max-width:900px){
- .studio-home .example-options button[aria-pressed=true]{color:#16131a;background:#ffddb9}
- .studio-home #examples{align-content:center}
-}
-@media(prefers-reduced-motion:reduce){
- .film-layer{position:absolute;width:100%;margin:0}
- .film-layer::before{background:linear-gradient(transparent 55%,#101012);opacity:1}
- .studio-home #examples,.studio-home .studio-invite .container{transform:none;min-height:auto}
+ .studio-scroll,.hero-playback{bottom:16px}
 }
